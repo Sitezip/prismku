@@ -2,6 +2,14 @@
 
 Every release is frozen and playable at `/v/<date>/` (see `/versions/`).
 
+## 2026-11-30 — "Rainbow Rush"
+- 🌈 New mode: **Rainbow Rush** at **prismku.com/rush/**, a two-minute time attack. Clear as many boards as you can before the clock runs out. Boards 1–3 are Easy 4×4, boards 4–6 Medium 5×5, and from board 7 on Hard 6×6.
+- Tap a tile, then a color, or just keep tapping colors: the next empty tile is picked for you. Number keys and arrow keys work on a computer. A tile only takes its right color, and a wrong color bounces and takes **3 seconds** off the clock.
+- **Today's Rush** deals the same boards to everyone for the UTC day, so results can be compared. **Practice** deals new boards every run. Boards stay hidden until you press Start.
+- Your best for today and your all-time best (boards, then tiles) are kept on this device. **Share** copies a spoiler-free summary with a colored strip, one block per board cleared.
+- Linked from the home page, every page footer, Quick Draw and How to play. /rush/ and /quick-draw/ are now in the sitemap.
+- No new player tickets today; the one open GitHub issue is a third-party directory listing notice, not a game report.
+
 ## 2026-11-27 — "Daily Archive"
 - 🗂️ Every daily puzzle now has its own page. Open **prismku.com/daily/** (footer link, calendar, How to play) for a list of every daily since launch, by month. Each day's page (like `/daily/2026-11-26/`) shows all four boards, Easy 4×4 to Expert 9×9, with colors and colorblind symbols.
 - ▶ **Play this puzzle** opens that exact daily in the game as a practice replay (free-play scoring, no streak change), the same as tapping a past day in the 📅 calendar. On today's page the button opens the real daily.
