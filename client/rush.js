@@ -66,7 +66,41 @@ const BLOCKS = { easy: '🟥', medium: '🟨', hard: '🟦' };
 export function shareText(run, site = 'https://prismku.com') {
   const strip = Array.from({ length: run.boards }, (_, i) => BLOCKS[modeAt(i)]).join('') || '⬜';
   const head = run.daily ? `Prismku Rainbow Rush ${run.day}` : 'Prismku Rainbow Rush (practice)';
-  return `${head}\n⚡ ${summary(run)} in 2:00${run.wrong ? ` · ${run.wrong} miss${run.wrong === 1 ? '' : 'es'}` : ' · no misses'}\n${strip}\n${site}/rush/`;
+  const rank = run.daily && run.rank ? `\n${rankLine(run.rank, run.total || run.rank)}` : '';
+  return `${head}\n⚡ ${summary(run)} in 2:00${run.wrong ? ` · ${run.wrong} miss${run.wrong === 1 ? '' : 'es'}` : ' · no misses'}${rank}\n${strip}\n${site}/rush/`;
 }
 
 export const fmtClock = (ms) => { const s = Math.ceil(Math.max(0, ms) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+// ---------- Rush Leaderboard (2026-12-02) ----------
+// A Today's Rush run is sent to the server as a move log: [[t, idx, color], ...] where t is ms since Start.
+// verifyLog replays it on the day's boards with the same rules as the page, so the server never trusts a claimed
+// score: wrong colors cost their 3 s, moves after the clock ran out don't count, and moves faster than a person
+// can tap (or a run that averages faster than RUSH.avgFloorMs per move) make the run unranked.
+export const LOG = { maxMoves: 2500, minGapMs: 60, avgFloorMs: 200 };
+
+export function verifyLog(seed, log) {
+  if (!Array.isArray(log) || log.length > LOG.maxMoves) return { ok: false, note: 'bad log' };
+  const run = newRun(seed, true);
+  let prev = -1, counted = 0, fast = 0, lastT = 0;
+  for (const m of log) {
+    if (!Array.isArray(m) || m.length !== 3 || !m.every(Number.isInteger)) return { ok: false, note: 'bad log' };
+    const [t, idx, color] = m;
+    if (t < 0 || t < prev) return { ok: false, note: 'bad log' };
+    if (prev >= 0 && t - prev < LOG.minGapMs) fast++;
+    prev = t;
+    if (t + run.wrong * RUSH.penaltyMs >= RUSH.durationMs) break; // clock already out: the rest never happened
+    if (place(run, idx, color) === 'ignored') return { ok: false, note: 'bad move' };
+    counted++; lastT = t;
+  }
+  const res = { ok: true, boards: run.boards, tiles: run.tiles, wrong: run.wrong, moves: counted, lastT, note: null };
+  if (fast) res.note = 'too fast';
+  else if (counted > 1 && counted * LOG.avgFloorMs > lastT + LOG.avgFloorMs) res.note = 'too fast';
+  return res;
+}
+
+// Leaderboard order in SQL terms is boards DESC, tiles DESC, wrong ASC; this is the same rule as `better`.
+export function rankLine(rank, total) {
+  if (!rank) return '';
+  return rank === 1 ? `🏆 #1 of ${total} today` : `🏅 #${rank} of ${total} today`;
+}

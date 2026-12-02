@@ -2,6 +2,7 @@
 import { MODES, generate, isSolved, stringToGrid, gridToString, dailySeed, computeScore } from '../client/puzzle.js';
 import { checkClock, minSolveMs } from './clock.js';
 import { qdStart, qdReveal, qdFinish, qdLeaderboard } from './quickdraw.js';
+import { rushStart, rushFinish, rushLeaderboard } from './rush.js';
 import { FIX_FROM, isValidEmail, planFixUpdate, renderFixEmail } from './feedback-mail.js';
 import { challengeFromLocation, challengeTitle } from '../client/challenge.js';
 import { archiveResponse } from './archive.js';
@@ -57,11 +58,11 @@ async function rateLimit(env, request, action, max, perDay = false) {
   return row.count <= max;
 }
 
-async function readJson(request) {
+async function readJson(request, max = 4096) {
   const len = Number(request.headers.get('content-length') || 0);
-  if (len > 4096) throw new Error('body too large');
+  if (len > max) throw new Error('body too large');
   const text = await request.text();
-  if (text.length > 4096) throw new Error('body too large');
+  if (text.length > max) throw new Error('body too large');
   return JSON.parse(text);
 }
 
@@ -421,6 +422,12 @@ async function api(request, env, url) {
     if (path === '/api/qd/finish') return qdFinish(env, b, h);
   }
   if (path === '/api/qd/leaderboard' && m === 'GET') return qdLeaderboard(env, url, { json, validId });
+  if ((path === '/api/rush/start' || path === '/api/rush/finish') && m === 'POST') {
+    if (!await rateLimit(env, request, 'rush', 30)) return err('slow down', 429);
+    const b = await readJson(request, 40960), h = { json, err, validId, auth };
+    return path === '/api/rush/start' ? rushStart(env, b, h) : rushFinish(env, b, h);
+  }
+  if (path === '/api/rush/leaderboard' && m === 'GET') return rushLeaderboard(env, url, { json, validId });
   const adminTicket = /^\/api\/admin\/feedback\/(\d+)$/.exec(path);
   if (adminTicket && m === 'POST') return adminFeedback(env, request, Number(adminTicket[1]));
   if (path === '/api/leaderboard' && m === 'GET') return leaderboard(env, url);
@@ -476,5 +483,6 @@ export default {
     await env.DB.prepare('DELETE FROM rate_limits WHERE window < ?').bind(Math.floor(Date.now() / 60000) - 10).run();
     await env.DB.prepare('DELETE FROM plays WHERE started_at < ?').bind(Date.now() - 30 * 86400000).run();
     await env.DB.prepare("DELETE FROM quickdraw_rounds WHERE status <> 'done' AND created_at < ?").bind(Date.now() - 86400000).run();
+    await env.DB.prepare("DELETE FROM rush_runs WHERE status = 'open' AND started_at < ?").bind(Date.now() - 86400000).run();
   },
 };

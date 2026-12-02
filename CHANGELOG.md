@@ -2,6 +2,15 @@
 
 Every release is frozen and playable at `/v/<date>/` (see `/versions/`).
 
+## 2026-12-02 — "Rush Leaderboard"
+- 🏆 **Today's Rush now has a leaderboard** at **prismku.com/rush/**. Add a nickname (the same one as the main game and Quick Draw) and every Today's Rush run goes to the day's board. Your best run counts: most boards cleared, then most tiles, then fewest wrong colors. The top 10 and the number of players show under the board, with your row highlighted.
+- After a run you see your place (“🏅 #3 of 12 today”), and Share adds that line to your spoiler-free result.
+- Fair play: the server notes when you press Start and scores the run itself by replaying your taps on the day's boards. A typed-in score is never read. Taps after the clock ran out are dropped, and runs whose taps run ahead of the server's clock, come faster than 60 ms apart or average under 200 ms each are kept off the board. Practice runs and archived versions never submit. Migration `0006_rush.sql`.
+- The clock now ends the run on the very tap that comes after time is up, even between screen updates.
+- How to play, the Rush guide, the home page link and the Rush link preview mention the leaderboard.
+- Tests: `test/rushboard.test.mjs` (unit: replay, clock, penalties, too-fast and impossible moves, share line), `test/rush-api.test.mjs` (API) and a leaderboard section in `test/rush-ui.test.mjs`.
+- No new player tickets today; the one open GitHub issue is a third-party directory listing notice, not a game report.
+
 ## 2026-11-30 — "Rainbow Rush"
 - 🌈 New mode: **Rainbow Rush** at **prismku.com/rush/**, a two-minute time attack. Clear as many boards as you can before the clock runs out. Boards 1–3 are Easy 4×4, boards 4–6 Medium 5×5, and from board 7 on Hard 6×6.
 - Tap a tile, then a color, or just keep tapping colors: the next empty tile is picked for you. Number keys and arrow keys work on a computer. A tile only takes its right color, and a wrong color bounces and takes **3 seconds** off the clock.

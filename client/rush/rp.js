@@ -1,4 +1,4 @@
-import { RUSH, rushSeed, newRun, place, remainingMs, nextEmpty, edges, better, summary, shareText, fmtClock } from '../rush.js';
+import { RUSH, rushSeed, newRun, place, remainingMs, nextEmpty, edges, better, summary, shareText, fmtClock, rankLine } from '../rush.js';
 
 const $ = (s) => document.querySelector(s);
 const ARCHIVE = /^\/v\/\d{4}-\d{2}-\d{2}\//.test(location.pathname);
@@ -29,8 +29,26 @@ function tone(freq, dur = 0.08, type = 'sine', vol = 0.1) {
 }
 
 const utcDay = () => new Date().toISOString().slice(0, 10);
+
+// Same identity as the main game and Quick Draw, so one nickname works everywhere.
+function identity() {
+  let p = store.get('player', null, 'pk.');
+  if (!p) {
+    const b = new Uint8Array(24); crypto.getRandomValues(b);
+    p = { id: crypto.randomUUID(), secret: btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), nick: null, registered: false };
+    store.set('player', p, 'pk.');
+  }
+  return p;
+}
+const player = identity();
+async function api(path, body) {
+  const res = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const data = await res.json().catch(() => ({ ok: false, error: 'network' }));
+  data.status = res.status; return data;
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // phase: idle | live | over
-const S = { kind: 'daily', phase: 'idle', run: null, sel: -1, timer: 0 };
+const S = { kind: 'daily', phase: 'idle', run: null, sel: -1, timer: 0, log: [], server: null };
 const bests = () => ({ day: store.get('rush.day', null), all: store.get('rush.best', null) });
 
 function freshRun() {
@@ -73,8 +91,10 @@ function tick() {
 function start() {
   if (S.phase === 'live') return;
   S.run = freshRun(); S.run.startedAt = performance.now(); S.phase = 'live';
-  S.sel = nextEmpty(S.run.board.grid);
-  $('#msg').hidden = true; $('#share').hidden = true; $('#note').textContent = '';
+  S.sel = nextEmpty(S.run.board.grid); S.log = [];
+  // Today's Rush: the server stamps Start, and later scores the run from the move log (Rush Leaderboard).
+  S.server = S.run.daily && !ARCHIVE ? api('rush/start', { playerId: player.id }).catch(() => null) : null;
+  $('#msg').hidden = true; $('#share').hidden = true; $('#note').textContent = ''; $('#rank').textContent = '';
   $('#go').textContent = 'Running…'; $('#go').disabled = true;
   document.querySelectorAll('.rtabs button').forEach(b => { b.disabled = true; });
   renderBoard(); tick(); clearInterval(S.timer); S.timer = setInterval(tick, 100);
@@ -99,13 +119,17 @@ function finish() {
   $('#go').textContent = 'Play again'; $('#go').disabled = false; $('#share').hidden = false;
   document.querySelectorAll('.rtabs button').forEach(b => { b.disabled = false; });
   renderBoard(); renderBests();
+  if (S.server) submit(S.run, S.log.slice(), S.server);
   tone(392, 0.25, 'triangle'); setTimeout(() => tone(523, 0.3, 'triangle'), 180);
 }
 
 function choose(color) {
   if (S.phase !== 'live') return;
+  const now = performance.now();
+  if (remainingMs(S.run, now) <= 0) { finish(); return; } // the clock ran out between ticks
   if (S.sel < 0 || S.run.board.grid[S.sel]) S.sel = nextEmpty(S.run.board.grid, S.sel);
   const idx = S.sel, res = place(S.run, idx, color);
+  if (res !== 'ignored') S.log.push([Math.round(now - S.run.startedAt), idx, color]);
   if (res === 'wrong') {
     tone(150, 0.15, 'square', 0.07);
     renderBoard(idx, 'miss');
@@ -126,6 +150,41 @@ function choose(color) {
     $('#note').textContent = prev === 3 || prev === 6 ? `Board ${prev} cleared! Up to ${n}×${n} 🚀` : `Board ${prev} cleared! ✨`;
   }
 }
+
+// ---------- Rush Leaderboard ----------
+async function submit(run, log, started) {
+  const st = await started;
+  if (!st?.ok || st.day !== run.day) { $('#rank').textContent = ''; return; }
+  const body = { playerId: player.id, runId: st.runId, log };
+  if (player.registered) body.secret = player.secret;
+  const r = await api('rush/finish', body).catch(() => null);
+  if (!r?.ok) { $('#rank').textContent = r?.error ? `Not counted for the leaderboard (${r.error}).` : ''; return; }
+  if (r.ranked) { run.rank = r.rankToday; run.total = r.players; $('#rank').textContent = rankLine(r.rankToday, r.players); }
+  else if (!player.registered) $('#rank').textContent = 'Add a nickname below to join today\'s leaderboard.';
+  else if (r.note) $('#rank').textContent = `Not counted for the leaderboard (${r.note}).`;
+  loadBoard();
+}
+async function loadBoard() {
+  if (ARCHIVE) { $('#lb-card').hidden = true; return; }
+  const r = await api(`rush/leaderboard?me=${player.id}`).catch(() => null);
+  if (!r?.ok) { $('#lb').textContent = 'Leaderboard is offline right now.'; return; }
+  $('#lb-count').textContent = r.players ? `${r.players} player${r.players === 1 ? '' : 's'} today` : '';
+  $('#lb').innerHTML = r.entries.length
+    ? `<table class="lb"><tbody>${r.entries.map(e => `<tr class="${e.me ? 'me' : ''}"><td>${e.rank}</td><td>${esc(e.nickname)}</td><td class="s">${e.boards} 🧩 · ${e.tiles} ▪${e.wrong ? ` · ${e.wrong}✗` : ''}</td></tr>`).join('')}</tbody></table>`
+    : '<p>No runs yet today. Be the first on the board!</p>';
+}
+function renderNick() {
+  $('#nick-row').innerHTML = player.registered
+    ? `Playing as <b>${esc(player.nick)}</b>.`
+    : `<input id="nick" maxlength="16" placeholder="Nickname" value="${esc(player.nick || '')}" autocomplete="nickname"> <button class="btn" id="save-nick">Join leaderboard</button>`;
+}
+async function saveNick() {
+  const nick = $('#nick').value.trim(); if (!nick) return;
+  const r = await api('player', { id: player.id, secret: player.secret, nickname: nick }).catch(() => null);
+  if (!r?.ok) { $('#nick-row').insertAdjacentHTML('beforeend', ` <small>${esc(r?.error || 'Could not save')}</small>`); return; }
+  player.nick = r.nickname; player.registered = true; store.set('player', player, 'pk.'); renderNick();
+}
+$('#nick-row').addEventListener('click', (e) => { if (e.target.id === 'save-nick') saveNick(); });
 
 async function share() {
   if (!S.run || S.phase !== 'over') return;
@@ -165,5 +224,5 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-S.run = freshRun(); renderBoard(); renderBests();
-window.__rush = { S, start, choose, finish };
+S.run = freshRun(); renderBoard(); renderBests(); renderNick(); loadBoard();
+window.__rush = { S, start, choose, finish, player, loadBoard };

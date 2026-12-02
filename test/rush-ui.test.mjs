@@ -70,6 +70,24 @@ await p.click('#go'); assert.equal(await p.evaluate(() => window.__rush.S.run.da
 await p.evaluate(() => { window.__rush.S.run.startedAt -= 119800; });
 await p.waitForFunction(() => window.__rush.S.phase === 'over', { timeout: 3000 });
 assert.equal(await p.$eval('#clock', e => e.textContent), '0:00');
+// Rush Leaderboard: the first (unregistered) daily run asked for a nickname; join, play a short honest run, get ranked.
+assert.ok(await p.$('#lb-card #nick'), 'nickname box shown');
+await p.click('.rtabs [data-kind="daily"]');
+await p.type('#nick', 'Rush' + Math.floor(Math.random() * 9999)); await p.click('#save-nick');
+await p.waitForFunction(() => window.__rush.player.registered, { timeout: 5000 });
+await p.click('#go'); await new Promise(r => setTimeout(r, 800));
+for (let k = 0; k < 6; k++) { const c = await p.evaluate(() => { const { run, sel } = window.__rush.S; return run.board.solution[sel]; }); await p.click(`#rpal [data-c="${c}"]`); await new Promise(r => setTimeout(r, 320)); }
+assert.equal(await p.evaluate(() => window.__rush.S.log.length), 6, 'moves are logged');
+await new Promise(r => setTimeout(r, 1500));
+await p.evaluate(() => window.__rush.finish());
+await p.waitForFunction(() => /#\d+ of \d+ today/.test(document.querySelector('#rank').textContent), { timeout: 8000 });
+await p.waitForFunction(() => document.querySelector('#lb tr.me'), { timeout: 5000 });
+assert.ok((await p.$eval('#lb tr.me', e => e.textContent)).includes('6 ▪'), 'my row shows tiles');
+await p.evaluate(() => { window.__copied = null; Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.__copied = t; } }, configurable: true }); });
+await p.$eval('#share', e => e.click());
+await p.waitForFunction(() => window.__copied, { timeout: 2000 });
+assert.ok(/\n(🏆|🏅) #\d+ of \d+ today\n/.test(await p.evaluate(() => window.__copied)), 'share shows the rank');
+await p.screenshot({ path: '/tmp/rush-lb.png', fullPage: true });
 assert.deepEqual(errs, []);
 console.log('rush ui ok', shared.split('\n')[1] || '');
 await b.close();

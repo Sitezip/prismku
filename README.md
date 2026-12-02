@@ -21,6 +21,7 @@ spoiler-free share grids.
 - 🎞️ Solve replay: after a win, watch your whole solve again on a mini board, sped up, wrong turns and hints included
 - ⚡ Quick Draw reaction mode at `/quick-draw/`
 - 🌈 Rainbow Rush 2-minute time attack at `/rush/` (boards climb 4×4 → 5×5 → 6×6, same boards for everyone each day)
+- 🏆 Rush Leaderboard: a daily Today's Rush leaderboard, scored on the server by replaying each run's taps
 - 🗂️ **Daily archive** at `/daily/`: a server-rendered, indexable page for every daily (`/daily/<YYYY-MM-DD>/`) with all four boards, a “Play this puzzle” deep link (`/?replay=<day>&mode=<mode>`) and hidden solutions for past days; its own sitemap at `/daily/sitemap.xml`
 - 🖨️ Printable worksheets at `/printable/` (every size, color or low-ink crayon style, answer keys, play-online links)
 - ⚡ Uncapped scoring: base × par ÷ time, with Overdrive past 2.5× par ([how scoring works](https://prismku.com/how-to-play/#scoring))
