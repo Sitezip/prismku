@@ -2,6 +2,15 @@
 
 Every release is frozen and playable at `/v/<date>/` (see `/versions/`).
 
+## 2026-12-04 — "Prism Academy"
+- 🎓 New: **Prism Academy** at **prismku.com/learn/**, an interactive way to learn Rainbow Sudoku. Four tiny lessons teach the two moves that solve every board: *the last color*, *only one spot left* (a color with one place left in a box), *no boxes? use the lines* (the same idea on a 5×5) and *only one color fits* (a 6×6 tile that sees five colors). Each lesson board has exactly one tile you can prove.
+- 🔥 **Drills**: fresh Easy 4×4, Medium 5×5 or Hard 6×6 boards that you fill one *proven* tile at a time. A color only lands when logic proves it. A wrong color makes the tile it clashes with glow. A right color that can't be proven yet is a "🍀 lucky guess" and doesn't land. Each proof grows your streak, and a miss or a 💡 hint starts it over. Drill boards are always ones these two moves can finish.
+- 💡 **Show me** lights up the tile to look at and the tiles that prove it, with a one-line reason. Lessons done, best streak, tiles proven and boards cleared are kept on this device, and **Share** copies a spoiler-free progress line (🟩🟩⬜⬜ lessons, best streak).
+- Search and sharing: the page has its own title, description, link-preview image (`/img/og-learn.png`), LearningResource/HowTo/FAQ markup, and it's in the sitemap. It's linked from the home page, every footer and How to play's strategy section, and it works offline.
+- Tests: `test/learn.test.mjs` (unit: every lesson has exactly one provable tile, judging is sound on many boards, drill boards finish by proofs, progress and share) and `test/learn-ui.test.mjs` (browser: lessons, clash glow, Show me, keyboard, drills, lucky guess, streak reset, clearing a board, reload, deep links, share).
+- Developer: the Spotlight browser test no longer fails on days when every tile of Red is already a starting tile on the Easy daily (it now spotlights a color that still has open tiles).
+- No new player tickets today; the one open GitHub issue is a third-party directory listing notice, not a game report.
+
 ## 2026-12-02 — "Rush Leaderboard"
 - 🏆 **Today's Rush now has a leaderboard** at **prismku.com/rush/**. Add a nickname (the same one as the main game and Quick Draw) and every Today's Rush run goes to the day's board. Your best run counts: most boards cleared, then most tiles, then fewest wrong colors. The top 10 and the number of players show under the board, with your row highlighted.
 - After a run you see your place (“🏅 #3 of 12 today”), and Share adds that line to your spoiler-free result.

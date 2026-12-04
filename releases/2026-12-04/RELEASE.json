@@ -1,0 +1,11 @@
+{
+  "day": "2026-12-04",
+  "title": "Prism Academy",
+  "notes": [
+    "New: Prism Academy at /learn/ — four interactive lessons on the two moves that solve every board (only one color fits, only one spot left)",
+    "Drills on fresh 4×4, 5×5 and 6×6 boards: a color only lands when logic proves it; wrong colors glow their clash, lucky guesses don't count",
+    "Proof streak, 💡 Show me with the proving tiles lit, progress kept on this device and a spoiler-free Share line",
+    "Own link preview, LearningResource/HowTo/FAQ markup, sitemap entry, linked from home, footers and How to play"
+  ],
+  "frozenAt": "2026-12-04T19:01:07.793Z"
+}
