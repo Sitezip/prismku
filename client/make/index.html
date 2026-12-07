@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make your own color Sudoku puzzle — Prism Studio · Prismku</title>
+<meta name="description" content="Design your own Rainbow Sudoku: paint colors onto a 4×4, 5×5, 6×6 or 9×9 grid, and Prism Studio checks live that it has exactly one solution. Fix it in one tap, then share a link so friends can solve your puzzle. Free, no sign-up.">
+<meta name="theme-color" content="#120b2e">
+<link rel="canonical" href="https://prismku.com/make/">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prismku">
+<meta property="og:title" content="Prism Studio — make a color Sudoku and dare your friends to solve it">
+<meta property="og:description" content="Paint a Rainbow Sudoku, get a live one-solution check, share it as a link. Can your friends crack your puzzle?">
+<meta property="og:url" content="https://prismku.com/make/">
+<meta property="og:image" content="https://prismku.com/img/og-make.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://prismku.com/img/og-make.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Prism Studio: Rainbow Sudoku maker","url":"https://prismku.com/make/","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make your own color Sudoku puzzle with a live unique-solution checker and share it as a link."},
+{"@type":"HowTo","name":"How to make a Rainbow Sudoku puzzle","step":[
+{"@type":"HowToStep","name":"Pick a size","text":"Choose Easy 4×4, Medium 5×5, Hard 6×6 or Expert 9×9."},
+{"@type":"HowToStep","name":"Paint the starting colors","text":"Pick a color and tap tiles. No color may repeat in a row, column or bold box."},
+{"@type":"HowToStep","name":"Make it unique","text":"A fair puzzle has exactly one solution. If yours has several, add colors or tap Make it unique to pin just enough tiles."},
+{"@type":"HowToStep","name":"Share it","text":"Copy the link and send it. Friends solve your puzzle in the browser and can share their time back."}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What makes a good Sudoku puzzle?","acceptedAnswer":{"@type":"Answer","text":"It must have exactly one solution, so it can be solved by logic without guessing. Prism Studio checks this live as you paint."}},
+{"@type":"Question","name":"How few clues can a color Sudoku have?","acceptedAnswer":{"@type":"Answer","text":"It depends on the board. Tap Fewest clues in Prism Studio to strip every color that is not needed for a unique solution, then see how low you can go."}}]}
+]}
+</script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+main.make{max-width:540px;margin:0 auto;padding:4px 16px 20px;text-align:center}
+.make h1{margin:6px 0 2px;font-size:28px}.make h1 .grad{background:linear-gradient(90deg,var(--c1),var(--c6),var(--c3),var(--c4),var(--c2),var(--c7));-webkit-background-clip:text;background-clip:text;color:transparent}
+.make .sub{color:var(--muted);margin:0 0 10px}
+.stabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 10px}
+.stabs button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:14px}.stabs button.on{background:var(--c2);border-color:var(--c2)}
+.marena{position:relative;margin:0 auto;width:min(88vw,400px);aspect-ratio:1}
+.mboard{display:grid;width:100%;height:100%;gap:4px;padding:6px;border-radius:16px;background:var(--bg2);box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mboard.x{gap:3px}
+.mcell{border:0;border-radius:9px;background:rgba(255,255,255,.07);display:grid;place-items:center;padding:0;cursor:pointer;position:relative;transition:box-shadow .2s;min-width:0}
+.mboard.x .mcell{border-radius:6px}
+.mcell.f{background:var(--col);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.3)}
+.mcell.g::after{content:"";position:absolute;width:16%;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.28);top:9%;right:9%}
+.mcell.new{box-shadow:0 0 0 3px var(--c3),0 0 14px var(--c3)}
+.mcell.bad{box-shadow:0 0 0 3px var(--bad),0 0 14px var(--bad);animation:mbad .8s ease-in-out infinite alternate}@keyframes mbad{to{transform:scale(.92)}}
+.mcell.sel{box-shadow:0 0 0 3px #fff,0 0 16px #fff;z-index:2}
+.mcell.er{margin-right:4px}.mcell.eb{margin-bottom:4px}
+.mcell svg{width:46%;height:46%;fill:rgba(0,0,0,.45);opacity:0}body.cb .mcell.f svg{opacity:1}
+.mcell.pop{animation:mpop .25s ease-out}@keyframes mpop{from{transform:scale(.6)}}
+.mboard.clear{animation:mclear .7s ease-out}@keyframes mclear{50%{box-shadow:0 0 0 6px var(--c4),0 0 40px var(--c4)}}
+.mpal{display:flex;gap:min(8px,1.6vw);justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.mpal button{width:min(46px,9.5vw);height:min(46px,9.5vw);border-radius:50%;border:3px solid rgba(255,255,255,.35);background:var(--col);touch-action:manipulation;display:grid;place-items:center;padding:0;color:#fff;font-size:18px}
+.mpal button.on{border-color:#fff;box-shadow:0 0 0 3px var(--c3),0 0 14px #fff;transform:scale(1.1)}
+.mpal button.erase{background:rgba(255,255,255,.08)}
+.mpal button svg{width:45%;height:45%;fill:rgba(0,0,0,.4);opacity:0}body.cb .mpal button svg{opacity:1}
+.verdict{min-height:46px;margin:6px auto 8px;width:min(88vw,400px);text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-sizing:border-box}
+.verdict.good{border-color:var(--c4)}.verdict.bad{border-color:var(--bad)}.verdict.warn{border-color:var(--c3)}
+.mrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.mhud{display:flex;justify-content:center;gap:18px;color:var(--muted);font-size:14px;margin:0 0 8px}.mhud b{color:var(--text);font:700 20px ui-monospace,SFMono-Regular,Menlo,monospace}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0;text-align:left}.card h2{font-size:18px;margin:0 0 6px}.card h3{font-size:16px;margin:12px 0 4px}
+@media (prefers-reduced-motion:reduce){.mcell.pop,.mcell.bad,.mboard.clear{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg-pattern" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="../" aria-label="Prismku home">
+    <img src="../img/logo.svg" alt="" width="40" height="40">
+    <span class="brand-text"><b>Prismku</b><small>Rainbow Sudoku</small></span>
+  </a>
+  <a class="btn" style="text-decoration:none" href="../">← Puzzles</a>
+</header>
+<main class="make">
+  <h1><span aria-hidden="true">🧩</span> <span class="grad">Prism Studio</span></h1>
+  <p class="sub" id="sub">Paint your own Rainbow Sudoku. We check live that it has exactly one answer, then you share it.</p>
+  <nav class="stabs" id="stabs" aria-label="Board size">
+    <button data-m="easy">Easy 4×4</button><button data-m="medium">Medium 5×5</button><button data-m="hard">Hard 6×6</button><button data-m="expert">Expert 9×9</button>
+  </nav>
+  <div class="mhud" id="mhud" hidden><span>Time <b id="time">0:00</b></span><span>Tiles left <b id="left">0</b></span></div>
+  <div class="marena"><div class="mboard" id="mboard" role="grid" aria-label="Puzzle board"></div></div>
+  <div class="mpal" id="mpal" aria-label="Colors"></div>
+  <p class="verdict" id="verdict" aria-live="polite">Pick a color, then tap tiles to paint them.</p>
+  <div class="mrow" id="build-row">
+    <button class="btn" id="unique">✨ Make it unique</button>
+    <button class="btn" id="trim">✂️ Fewest clues</button>
+    <button class="btn" id="surprise">🎲 Surprise me</button>
+    <button class="btn" id="clear">🗑 Clear</button>
+  </div>
+  <div class="mrow" id="build-row2">
+    <button class="btn primary" id="play">▶ Play it</button>
+    <button class="btn" id="share">🔗 Share puzzle</button>
+  </div>
+  <div class="mrow" id="play-row" hidden>
+    <button class="btn" id="restart">⟲ Restart</button>
+    <button class="btn" id="pshare">🔗 Share</button>
+    <button class="btn" id="remix">✏️ Remix in Studio</button>
+  </div>
+
+  <section class="card" id="guide">
+    <h2>How to make a good color Sudoku</h2>
+    <p>A Rainbow Sudoku is a Sudoku with colors instead of numbers: no color may repeat in a row, a column or a bold box (the 5×5 board has no boxes). Prism Studio lets you design your own and share it with one link.</p>
+    <h3>1. Paint the starting colors</h3>
+    <p>Pick a color and tap tiles. Tap a tile again with the same color to clear it, or use the ⌫ eraser. Clashing tiles pulse red so you can fix them.</p>
+    <h3>2. One answer, no guessing</h3>
+    <p>A fair puzzle has exactly one solution. The checker under the board tells you if yours has none, many, or exactly one. Stuck on "many"? Tap <b>✨ Make it unique</b> and the studio pins just enough tiles (in yellow) while keeping every color you placed.</p>
+    <h3>3. Gentle or tricky?</h3>
+    <p>When the board is unique, the studio also tries to solve it with the two beginner moves from <a href="../learn/">Prism Academy</a>. If they finish it, it's <i>gentle</i>. If not, solvers need deeper logic, and it's <i>tricky</i>. Tap <b>✂️ Fewest clues</b> to strip every color that isn't needed. Fewer clues usually means a harder puzzle.</p>
+    <h3>4. Share it</h3>
+    <p>The link holds the whole puzzle, so nothing is uploaded. Friends solve it in their browser against the clock and can share their time back. Want ideas? Tap <b>🎲 Surprise me</b> for a ready-made board to remix.</p>
+    <p>More: <a href="../">Today's daily puzzle</a> · <a href="../rush/">Rainbow Rush</a> · <a href="../learn/">Prism Academy</a> · <a href="../printable/">Printable puzzles</a> · <a href="../how-to-play/">How to play</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2026 Prismku · <a href="../">Play Prismku</a> · <a href="../daily/">Daily archive</a> · <a href="../how-to-play/">How to play</a> · <a href="../quick-draw/">Quick Draw</a> · <a href="../rush/">Rainbow Rush</a> · <a href="../learn/">Learn</a> · <a href="../printable/">Printable puzzles</a> · <a href="../versions/">Version history</a> · <a href="../#feedback">Feedback &amp; bugs</a></span>
+  <span>No sign-up, no tracking cookies. Your draft is kept on this device; shared puzzles live entirely in the link.</span>
+</footer>
+<script type="module" src="./mp.js"></script>
+</body>
+</html>

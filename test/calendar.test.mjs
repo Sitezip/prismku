@@ -23,12 +23,14 @@ for (const vp of [{ width: 375, height: 740, isMobile: true, hasTouch: true }, {
   await p.screenshot({ path: `/tmp/cal-${vp.width}.png` });
   // replay the first day
   const first = await p.$eval('.cal-day', e => e.dataset.calday);
+  // The calendar shows a rolling window, so the first tile is not always Daily #1 (launch 2026-10-31 = #1).
+  const firstNo = Math.round((Date.parse(first) - Date.parse('2026-10-31')) / 86400000) + 1;
   await p.click('.cal-day'); await new Promise(r => setTimeout(r, 300));
   const g = await p.evaluate(() => ({ play: window.__prismku.G.play, replay: window.__prismku.G.replay, seed: window.__prismku.G.seed, done: window.__prismku.G.done, tip: document.querySelector('#tip').innerText, open: document.querySelector('#dlg').open }));
-  console.log(g); assert.equal(g.play, 'free'); assert.equal(g.replay, first); assert.ok(!g.open); assert.match(g.tip, /Replaying Daily #1/);
+  console.log(g); assert.equal(g.play, 'free'); assert.equal(g.replay, first); assert.ok(!g.open); assert.match(g.tip, new RegExp(`Replaying Daily #${firstNo} `));
   await p.evaluate(() => { const g = window.__prismku.G; g.grid.forEach((v, i) => { if (!g.puzzle[i]) window.__prismku.place(i, g.solution[i]); }); });
   await new Promise(r => setTimeout(r, 1500));
-  const w = await p.evaluate(() => document.querySelector('#dlg-body h3').innerText); assert.match(w, /Daily #1 replay solved/);
+  const w = await p.evaluate(() => document.querySelector('#dlg-body h3').innerText); assert.match(w, new RegExp(`Daily #${firstNo} replay solved`));
   await p.click('#dlg [data-act="calendar"]'); await new Promise(r => setTimeout(r, 300));
   assert.equal(await p.$$eval(`.cal-day[data-calday="${first}"] .cal-dots i.rp`, x => x.length), 1);
   // ✨ New clears replay

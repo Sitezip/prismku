@@ -2,6 +2,16 @@
 
 Every release is frozen and playable at `/v/<date>/` (see `/versions/`).
 
+## 2026-12-07 — "Prism Studio"
+- 🧩 New: **Prism Studio** at **prismku.com/make/**, make your own Rainbow Sudoku. Pick a size (4×4, 5×5, 6×6 or 9×9), choose a color and tap tiles to paint them. Tap a tile again with the same color (or use the ⌫ eraser) to clear it.
+- ✅ **Live one-answer check** under the board: clashing tiles pulse red, and the studio tells you if your board has no solution, many solutions, or exactly one. Unique boards are rated 🌱 *Gentle* (the two Prism Academy moves finish it) or 🔥 *Tricky* (needs deeper logic).
+- ✨ **Make it unique** pins just enough tiles (glowing yellow) to leave exactly one answer, and keeps every color you placed. ✂️ **Fewest clues** strips every color that isn't needed. 🎲 **Surprise me** deals a ready-made board to remix. Your draft is kept on this device.
+- 🔗 **Share puzzle** copies a link that holds the whole puzzle (nothing is uploaded). Friends open it in **play mode** with a timer, solve it, and can share their time back ("I cracked a custom 6×6 Rainbow Sudoku in 1:23!") or tap ✏️ Remix to edit it in the studio. Broken links show a friendly note instead.
+- Search and sharing: own title, description, link-preview image (`/img/og-make.png`), WebApplication/HowTo/FAQ markup, sitemap entry; linked from the home page, every footer, Prism Academy and How to play. Works offline.
+- Tests: `test/studio.test.mjs` (unit: share codes round-trip for every size and reject malformed links, solution counting matches the game's solver, Make it unique always ends unique and keeps your colors, Fewest clues is minimal, share text never leaks the answer) and `test/studio-ui.test.mjs` (browser: painting, clash/none/many/unique verdicts, Make it unique, Fewest clues, eraser, size tabs, draft on reload, share link, playing a shared link to a solve, remix, broken links, SEO tags).
+- Developer: the calendar browser test no longer assumes the first calendar tile is Daily #1 (the calendar shows a rolling window).
+- No new player tickets today; the one open GitHub issue is a third-party directory listing notice, not a game report.
+
 ## 2026-12-04 — "Prism Academy"
 - 🎓 New: **Prism Academy** at **prismku.com/learn/**, an interactive way to learn Rainbow Sudoku. Four tiny lessons teach the two moves that solve every board: *the last color*, *only one spot left* (a color with one place left in a box), *no boxes? use the lines* (the same idea on a 5×5) and *only one color fits* (a 6×6 tile that sees five colors). Each lesson board has exactly one tile you can prove.
 - 🔥 **Drills**: fresh Easy 4×4, Medium 5×5 or Hard 6×6 boards that you fill one *proven* tile at a time. A color only lands when logic proves it. A wrong color makes the tile it clashes with glow. A right color that can't be proven yet is a "🍀 lucky guess" and doesn't land. Each proof grows your streak, and a miss or a 💡 hint starts it over. Drill boards are always ones these two moves can finish.

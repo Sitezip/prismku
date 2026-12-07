@@ -1,0 +1,11 @@
+{
+  "day": "2026-12-07",
+  "title": "Prism Studio",
+  "notes": [
+    "🧩 New: Prism Studio at /make/: paint your own Rainbow Sudoku on a 4×4, 5×5, 6×6 or 9×9 grid",
+    "✅ Live check: clashes pulse red, and it tells you if your board has no, many or exactly one solution (rated Gentle or Tricky)",
+    "✨ Make it unique pins just enough tiles; ✂️ Fewest clues strips the rest; 🎲 Surprise me deals a board to remix",
+    "🔗 Share a link that holds the whole puzzle: friends solve it against the clock and share their time back"
+  ],
+  "frozenAt": "2026-12-07T19:02:32.107Z"
+}
