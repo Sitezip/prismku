@@ -23,6 +23,7 @@ spoiler-free share grids.
 - 🌈 Rainbow Rush 2-minute time attack at `/rush/` (boards climb 4×4 → 5×5 → 6×6, same boards for everyone each day)
 - 🏆 Rush Leaderboard: a daily Today's Rush leaderboard, scored on the server by replaying each run's taps
 - 🎓 **Prism Academy** at `/learn/`: four interactive lessons on the two moves that solve every board (only one color fits / only one spot left), then endless drills where a color only lands when logic proves it, with a proof streak and spoiler-free share
+- 🎁 **Prism Wrapped** at `/wrapped/`: your year of Rainbow Sudoku from this device's saved games (dailies, best streak, Full Rainbows, time played, a day-by-day color strip, dailies by size), a color of the year and a puzzle persona, shared as spoiler-free text or a 1080×1350 picture card. Nothing is uploaded
 - 🧩 **Prism Studio** at `/make/`: make your own color Sudoku with a live one-answer checker (no solution / many / exactly one, gentle or tricky), one-tap Make it unique and Fewest clues, then share it as a link friends can solve against the clock
 - 🗂️ **Daily archive** at `/daily/`: a server-rendered, indexable page for every daily (`/daily/<YYYY-MM-DD>/`) with all four boards, a “Play this puzzle” deep link (`/?replay=<day>&mode=<mode>`) and hidden solutions for past days; its own sitemap at `/daily/sitemap.xml`
 - 🖨️ Printable worksheets at `/printable/` (every size, color or low-ink crayon style, answer keys, play-online links)

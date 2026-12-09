@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rainbow Rush — a 2-minute color puzzle time attack · Prismku</title>
+<meta name="description" content="Prismku Rainbow Rush: clear as many Rainbow Sudoku boards as you can in two minutes. Boards climb from Easy 4×4 to Hard 6×6, wrong colors cost 3 seconds, and Today's Rush deals the same boards to everyone, with a daily leaderboard.">
+<meta name="theme-color" content="#120b2e">
+<link rel="canonical" href="https://prismku.com/rush/">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prismku">
+<meta property="og:title" content="Prismku Rainbow Rush — how many color puzzles can you clear in 2 minutes?">
+<meta property="og:description" content="Two minutes on the clock. Boards get bigger as you go. Every miss costs three seconds. Same boards for everyone today, and a leaderboard to climb.">
+<meta property="og:url" content="https://prismku.com/rush/">
+<meta property="og:image" content="https://prismku.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../styles.css">
+<style>
+main.rush{max-width:520px;margin:0 auto;padding:4px 16px 20px;text-align:center}
+.rush h1{margin:6px 0 2px;font-size:28px}.rush h1 .grad{background:linear-gradient(90deg,var(--c1),var(--c6),var(--c3),var(--c4),var(--c2),var(--c7));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rush .sub{color:var(--muted);margin:0 0 10px}
+.rtabs{display:inline-flex;gap:6px;margin:0 0 10px}.rtabs button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text)}.rtabs button.on{background:var(--c2);border-color:var(--c2)}
+.rhud{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 auto 8px;width:min(88vw,360px)}
+.rhud div{display:flex;flex-direction:column;align-items:center;min-width:70px}.rhud .lbl{font-size:12px;color:var(--muted)}
+.rhud b{font:700 26px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace}
+.rhud .clock.low b{color:var(--bad);animation:rlow .5s ease-in-out infinite alternate}
+@keyframes rlow{to{transform:scale(1.08)}}
+.rbar{height:8px;width:min(88vw,360px);margin:0 auto 10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.rbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--c1),var(--c6),var(--c3),var(--c4),var(--c2),var(--c7));transform-origin:left;transition:transform .2s linear}
+.rarena{position:relative;margin:0 auto;width:min(88vw,360px);aspect-ratio:1}
+.rboard{display:grid;width:100%;height:100%;gap:4px;padding:6px;border-radius:16px;background:var(--bg2);box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.rcell{border:0;border-radius:9px;background:rgba(255,255,255,.07);display:grid;place-items:center;padding:0;cursor:pointer;position:relative}
+.rcell.f{background:var(--col);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.3)}
+.rcell.g::after{content:"";position:absolute;width:16%;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.28);top:9%;right:9%}
+.rcell.sel{box-shadow:0 0 0 3px #fff,0 0 16px #fff;z-index:2}
+.rcell.er{margin-right:4px}.rcell.eb{margin-bottom:4px}
+.rcell svg{width:46%;height:46%;fill:rgba(0,0,0,.45);opacity:0}body.cb .rcell.f svg{opacity:1}
+.rcell.pop{animation:rpop .22s ease-out}@keyframes rpop{from{transform:scale(.7)}}
+.rcell.miss{animation:rmiss .35s}@keyframes rmiss{25%,75%{background:var(--bad)}50%{transform:translateX(-4px)}}
+.rboard.clear{animation:rclear .45s ease-out}@keyframes rclear{50%{box-shadow:0 0 0 6px var(--c3),0 0 40px var(--c3)}}
+.rarena .msg{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;font-size:22px;font-weight:700;border-radius:16px;background:rgba(10,5,30,.72);text-shadow:0 2px 8px #000}
+.rarena .msg[hidden]{display:none}.rarena .msg small{font-size:15px;font-weight:500;color:var(--muted)}
+.rpal{display:flex;gap:min(10px,2vw);justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.rpal button{width:min(54px,12.5vw);height:min(54px,12.5vw);border-radius:50%;border:3px solid rgba(255,255,255,.5);background:var(--col);touch-action:manipulation;display:grid;place-items:center;padding:0}
+.rpal button svg{width:45%;height:45%;fill:rgba(0,0,0,.4);opacity:0}body.cb .rpal button svg{opacity:1}
+.rpal button.miss{animation:rshake .3s}@keyframes rshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.rnote{color:var(--muted);min-height:22px;margin:4px 0 8px}
+.rrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.rstats{display:flex;justify-content:center;gap:18px;color:var(--muted);font-size:14px}.rstats b{color:var(--text)}
+table.lb{width:100%;border-collapse:collapse}table.lb td{padding:4px 2px;border-bottom:1px solid var(--line)}table.lb td.s{text-align:right;font-family:ui-monospace,Menlo,monospace}table.lb tr.me{color:var(--accent)}
+.nick input{padding:8px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--text);width:160px}
+#lb-count{font-size:13px;font-weight:400;color:var(--muted)}.rnote.rank{color:var(--text);font-weight:600;min-height:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0;text-align:left}.card h2{font-size:18px;margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.rcell.pop,.rcell.miss,.rboard.clear,.rpal button.miss,.rhud .clock.low b{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg-pattern" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="../" aria-label="Prismku home">
+    <img src="../img/logo.svg" alt="" width="40" height="40">
+    <span class="brand-text"><b>Prismku</b><small>Rainbow Sudoku</small></span>
+  </a>
+  <a class="btn" style="text-decoration:none" href="../">← Puzzles</a>
+</header>
+<main class="rush">
+  <h1><span aria-hidden="true">🌈</span> <span class="grad">Rainbow Rush</span></h1>
+  <p class="sub">Two minutes. Clear as many boards as you can.</p>
+  <div class="rtabs" role="tablist" aria-label="Run type">
+    <button role="tab" data-kind="daily" class="on">Today's Rush</button>
+    <button role="tab" data-kind="practice">Practice</button>
+  </div>
+  <div class="rhud">
+    <div class="clock" id="clock-box"><span class="lbl">Time</span><b id="clock">2:00</b></div>
+    <div><span class="lbl">Boards</span><b id="boards">0</b></div>
+    <div><span class="lbl">Board</span><b id="level">4×4</b></div>
+  </div>
+  <div class="rbar" aria-hidden="true"><i id="bar"></i></div>
+  <div class="rarena">
+    <div class="rboard" id="rboard" role="grid" aria-label="Rush board"></div>
+    <div class="msg" id="msg"><span id="msg-title">Ready?</span><small id="msg-sub">Tap Start. The clock begins at once.</small></div>
+  </div>
+  <div class="rpal" id="rpal" aria-label="Colors"></div>
+  <p class="rnote" id="note" aria-live="polite"></p>
+  <div class="rrow">
+    <button class="btn primary" id="go">Start</button>
+    <button class="btn" id="share" hidden>Share</button>
+  </div>
+  <p class="rnote rank" id="rank" aria-live="polite"></p>
+  <div class="rstats"><span>Today's best <b id="best-day">–</b></span><span>All-time best <b id="best-all">–</b></span></div>
+
+  <section class="card" id="lb-card">
+    <h2>🏆 Today's Rush leaderboard <small id="lb-count"></small></h2>
+    <div id="lb">Loading…</div>
+    <p class="nick" id="nick-row"></p>
+  </section>
+
+  <section class="card" id="help">
+    <h2>How Rainbow Rush works</h2>
+    <ul>
+      <li>Press <b>Start</b> (or Space) and a two-minute clock starts. Fill the board with the usual Prismku rule: no color twice in a row, column or bold box.</li>
+      <li>Tap a tile, then a color (or press 1 to 6). The next empty tile is picked for you, so you can keep tapping colors.</li>
+      <li>A tile only takes its right color. A <b>wrong color bounces</b> and takes <b>3 seconds</b> off your clock.</li>
+      <li>Fill a board and the next one appears at once. Boards 1–3 are Easy 4×4, boards 4–6 Medium 5×5, and from board 7 on they are Hard 6×6.</li>
+      <li><b>Today's Rush</b> deals the same boards to everyone for the day (it changes at midnight UTC), so you can compare results with friends. <b>Practice</b> deals a new run each time.</li>
+      <li>Your result is boards cleared, then tiles filled (fewer wrong colors breaks a tie). Bests are kept on this device. Share copies a spoiler-free summary.</li>
+      <li><b>Leaderboard:</b> add a nickname and every Today's Rush run goes to today's board (your best run counts). The server notes when you pressed Start and scores the run itself by replaying your taps on the day's boards, so typed-in scores, taps after the clock ran out, and inhumanly fast tapping don't count. Practice runs stay off the board.</li>
+    </ul>
+    <p><a href="../how-to-play/">How to play Prismku</a> · <a href="../quick-draw/">Quick Draw</a> · <a href="../">Play today's color puzzle</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2026 Prismku · <a href="../">Play Prismku</a> · <a href="../how-to-play/">How to play</a> · <a href="../quick-draw/">Quick Draw</a> · <a href="../make/">Make a puzzle</a> · <a href="../learn/">Learn</a> · <a href="../wrapped/">Wrapped 2026</a> · <a href="../printable/">Printable puzzles</a> · <a href="../versions/">Version history</a> · <a href="../#feedback">Feedback &amp; bugs</a></span>
+  <span>No sign-up, no tracking cookies. Nicknames are public on leaderboards.</span>
+</footer>
+<script type="module" src="./rp.js"></script>
+</body>
+</html>

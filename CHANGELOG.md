@@ -2,6 +2,16 @@
 
 Every release is frozen and playable at `/v/<date>/` (see `/versions/`).
 
+## 2026-12-09 — "Prism Wrapped"
+- 🎁 New: **Prism Wrapped 2026** at **prismku.com/wrapped/**, your year of Rainbow Sudoku in color. It counts the dailies you solved and on how many days, your best streak, your **Full Rainbows** (all four sizes in one day), puzzles solved in every mode and the time you spent on color logic.
+- 🎨 **Color of the year** (the size you solved most: Red for Easy, Orange for Medium, Green for Hard, Blue for Expert) and a **puzzle persona**: Rainbow Chaser, Deep Thinker, Speed Prism, Daily Devotee, Puzzle Hunter, Logic Scholar or Prism Explorer.
+- 🗓️ A color strip with one tile for every daily of the year (colored by the biggest size you solved that day), dailies by size with your fastest daily time per size, best daily score, and a *Beyond the daily* card for Rainbow Rush, Quick Draw, Prism Academy, Prism Studio, Free play and replays, with links to the modes you haven't tried yet. A 🌍 card shows Prismku's community numbers.
+- 📣 **Share my Wrapped** copies a spoiler-free summary with your last 14 days as colored blocks. 🖼️ **Save image** makes a 1080×1350 picture card (shared straight to apps on phones, downloaded on computers).
+- Everything is worked out in your browser from this device's saved games; nothing is uploaded. A new device shows a friendly "play today's daily" start instead.
+- Search and sharing: own title, description, link-preview image (`/img/og-wrapped.png`), WebPage/FAQ markup, sitemap entry; linked from the home page, the 👤 You dialog, every footer and How to play. Works offline.
+- Tests: `test/wrapped.test.mjs` (unit: year filtering and junk-proof parsing, streaks, Full Rainbows, color of the year incl. ties and the free-play fallback, day strip bounds, every persona rule, share text under 280 characters with no board data) and `test/wrapped-ui.test.mjs` (browser: empty state, a seeded 7-day streak, strip colors, sizes, beyond the daily, share text, picture card, links, SEO tags).
+- No new player tickets today; the one open GitHub issue is a third-party directory listing notice, not a game report.
+
 ## 2026-12-07 — "Prism Studio"
 - 🧩 New: **Prism Studio** at **prismku.com/make/**, make your own Rainbow Sudoku. Pick a size (4×4, 5×5, 6×6 or 9×9), choose a color and tap tiles to paint them. Tap a tile again with the same color (or use the ⌫ eraser) to clear it.
 - ✅ **Live one-answer check** under the board: clashing tiles pulse red, and the studio tells you if your board has no solution, many solutions, or exactly one. Unique boards are rated 🌱 *Gentle* (the two Prism Academy moves finish it) or 🔥 *Tricky* (needs deeper logic).

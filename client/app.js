@@ -713,6 +713,7 @@ async function showMe() {
   openDlg(`<button class="btn x" data-act="close" aria-label="Close">✕</button><h3>👤 You</h3>
     <label>Nickname<input type="text" id="nick" maxlength="16" value="${esc(player.nick || '')}" placeholder="Nickname"></label>
     <div class="row"><button class="btn" data-act="save-nick">Save nickname</button></div>
+    <p class="tip"><a href="/wrapped/">🎁 See your ${new Date().getUTCFullYear()} Prism Wrapped →</a></p>
     <h4>Personal bests</h4>
     <table class="lb"><tbody>${MODE_KEYS.map(k => { const b = bests[k]; return `<tr><td>${MODES[k].label} ${MODES[k].size}×${MODES[k].size}</td><td class="s">${b ? fmt(b.fastest) : '—'}</td><td class="s"><b>${b ? b.score : '—'}</b></td><td class="s">${b ? b.solved + '×' : ''}</td></tr>`; }).join('')}</tbody></table>
     <h4>Achievements</h4><div id="ach-list"><p class="tip">${player.registered ? 'Loading…' : 'Solve a puzzle with a nickname to start earning badges.'}</p></div>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn Rainbow Sudoku — interactive solving lessons and drills · Prism Academy</title>
+<meta name="description" content="Learn to solve color Sudoku step by step. Four quick interactive lessons teach the two moves behind every Prismku puzzle (only one color fits, only one spot left), then endless drills on 4×4, 5×5 and 6×6 boards train you to prove every tile. Free, no sign-up.">
+<meta name="theme-color" content="#120b2e">
+<link rel="canonical" href="https://prismku.com/learn/">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prismku">
+<meta property="og:title" content="Prism Academy — learn Rainbow Sudoku in four tiny lessons">
+<meta property="og:description" content="Interactive lessons on the two moves that solve every color Sudoku, then endless drills: prove each tile, build a streak.">
+<meta property="og:url" content="https://prismku.com/learn/">
+<meta property="og:image" content="https://prismku.com/img/og-learn.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://prismku.com/img/og-learn.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"LearningResource","name":"Prism Academy: learn Rainbow Sudoku","url":"https://prismku.com/learn/","learningResourceType":"interactive lesson","educationalLevel":"beginner","inLanguage":"en","isAccessibleForFree":true,"teaches":["Naked single (only one color fits)","Hidden single (only one spot left)"],"provider":{"@type":"Organization","name":"Prismku","url":"https://prismku.com/"}},
+{"@type":"HowTo","name":"How to solve a Rainbow Sudoku tile","step":[
+{"@type":"HowToStep","name":"Pick an empty tile","text":"Look at its row, its column and (on 4×4, 6×6 and 9×9 boards) its bold box."},
+{"@type":"HowToStep","name":"Only one color fits","text":"If the tiles it can see already use every color but one, the missing color is the answer."},
+{"@type":"HowToStep","name":"Only one spot left","text":"Otherwise pick a color a row, column or box still needs. If every other empty tile there already sees that color, it goes in the one spot left."}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I ever need to guess in Rainbow Sudoku?","acceptedAnswer":{"@type":"Answer","text":"No. Every Prismku puzzle has exactly one solution, and on Easy, Medium and Hard boards you can almost always find a tile that is proven by one of two simple moves: only one color fits, or only one spot is left."}},
+{"@type":"Question","name":"What is a naked single?","acceptedAnswer":{"@type":"Answer","text":"A tile whose row, column and box already use every color except one. That one color must go there. Prism Academy calls it \"only one color fits\"."}},
+{"@type":"Question","name":"What is a hidden single?","acceptedAnswer":{"@type":"Answer","text":"A color that has only one place left in a row, column or box, because every other empty tile there already sees that color. Prism Academy calls it \"only one spot left\"."}}]}
+]}
+</script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+main.learn{max-width:540px;margin:0 auto;padding:4px 16px 20px;text-align:center}
+.learn h1{margin:6px 0 2px;font-size:28px}.learn h1 .grad{background:linear-gradient(90deg,var(--c1),var(--c6),var(--c3),var(--c4),var(--c2),var(--c7));-webkit-background-clip:text;background-clip:text;color:transparent}
+.learn .sub{color:var(--muted);margin:0 0 10px}
+.ltabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 10px}
+.ltabs button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:14px}
+.ltabs button.on{background:var(--c2);border-color:var(--c2)}.ltabs button.done::after{content:" ✓";color:var(--c4);font-weight:700}
+.ltabs button.on.done::after{color:#fff}
+.lesson{margin:0 auto 10px;width:min(88vw,380px);text-align:left}.lesson h2{font-size:18px;margin:0 0 4px}.lesson p{margin:0;color:var(--muted)}
+.dtabs{display:inline-flex;gap:6px;margin:0 0 8px}.dtabs button{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:14px}.dtabs button.on{background:var(--c7);border-color:var(--c7)}
+.larena{position:relative;margin:0 auto;width:min(88vw,380px);aspect-ratio:1}
+.lboard{display:grid;width:100%;height:100%;gap:4px;padding:6px;border-radius:16px;background:var(--bg2);box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lcell{border:0;border-radius:9px;background:rgba(255,255,255,.07);display:grid;place-items:center;padding:0;cursor:pointer;position:relative;transition:box-shadow .2s}
+.lcell.f{background:var(--col);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.3)}
+.lcell.g::after{content:"";position:absolute;width:16%;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.28);top:9%;right:9%}
+.lcell.lane:not(.f){background:rgba(255,255,255,.13)}
+.lcell.sel{box-shadow:0 0 0 3px #fff,0 0 16px #fff;z-index:2}
+.lcell.wit{box-shadow:0 0 0 3px var(--c3),0 0 18px var(--c3);z-index:1;animation:lwit 1s ease-in-out 2}
+@keyframes lwit{50%{transform:scale(1.07)}}
+.lcell.er{margin-right:4px}.lcell.eb{margin-bottom:4px}
+.lcell svg{width:46%;height:46%;fill:rgba(0,0,0,.45);opacity:0}body.cb .lcell.f svg{opacity:1}
+.lcell.pop{animation:lpop .3s ease-out}@keyframes lpop{from{transform:scale(.6)}}
+.lcell.miss{animation:lmiss .35s}@keyframes lmiss{25%,75%{background:var(--bad)}50%{transform:translateX(-4px)}}
+.lboard.clear{animation:lclear .6s ease-out}@keyframes lclear{50%{box-shadow:0 0 0 6px var(--c4),0 0 40px var(--c4)}}
+.lpal{display:flex;gap:min(10px,2vw);justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.lpal button{width:min(52px,12vw);height:min(52px,12vw);border-radius:50%;border:3px solid rgba(255,255,255,.5);background:var(--col);touch-action:manipulation;display:grid;place-items:center;padding:0}
+.lpal button svg{width:45%;height:45%;fill:rgba(0,0,0,.4);opacity:0}body.cb .lpal button svg{opacity:1}
+.coach{min-height:48px;margin:6px auto 8px;width:min(88vw,380px);color:var(--text);text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-sizing:border-box}
+.coach.good{border-color:var(--c4)}.coach.bad{border-color:var(--bad)}
+.lrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.lstats{display:flex;justify-content:center;gap:16px;color:var(--muted);font-size:14px;flex-wrap:wrap}.lstats b{color:var(--text)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0;text-align:left}.card h2{font-size:18px;margin:0 0 6px}.card h3{font-size:16px;margin:12px 0 4px}
+@media (prefers-reduced-motion:reduce){.lcell.pop,.lcell.miss,.lcell.wit,.lboard.clear{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg-pattern" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="../" aria-label="Prismku home">
+    <img src="../img/logo.svg" alt="" width="40" height="40">
+    <span class="brand-text"><b>Prismku</b><small>Rainbow Sudoku</small></span>
+  </a>
+  <a class="btn" style="text-decoration:none" href="../">← Puzzles</a>
+</header>
+<main class="learn">
+  <h1><span aria-hidden="true">🎓</span> <span class="grad">Prism Academy</span></h1>
+  <p class="sub">Two moves solve every board. Learn them in four tiny lessons, then prove tiles in endless drills.</p>
+  <nav class="ltabs" id="ltabs" aria-label="Lessons"></nav>
+  <div class="lesson" id="lesson"><h2 id="l-title"></h2><p id="l-intro"></p></div>
+  <div class="dtabs" id="dtabs" hidden>
+    <button data-m="easy" class="on">Easy 4×4</button><button data-m="medium">Medium 5×5</button><button data-m="hard">Hard 6×6</button>
+  </div>
+  <div class="larena"><div class="lboard" id="lboard" role="grid" aria-label="Lesson board"></div></div>
+  <div class="lpal" id="lpal" aria-label="Colors"></div>
+  <p class="coach" id="coach" aria-live="polite">Tap a tile, then a color.</p>
+  <div class="lrow">
+    <button class="btn" id="show">💡 Show me</button>
+    <button class="btn primary" id="next" hidden>Next lesson →</button>
+    <button class="btn" id="newb" hidden>🔀 New board</button>
+    <button class="btn" id="share">Share</button>
+  </div>
+  <div class="lstats"><span>Streak <b id="streak">0</b></span><span>Best streak <b id="best">0</b></span><span>Tiles proven <b id="proofs">0</b></span><span>Lessons <b id="lessons">0/4</b></span></div>
+
+  <section class="card" id="guide">
+    <h2>How to solve Rainbow Sudoku without guessing</h2>
+    <p>Prismku is Sudoku with colors: no color may repeat in a row, a column or a bold box (Medium 5×5 boards have no boxes). Every puzzle has exactly one solution, so every tile can be worked out. Two moves do almost all the work:</p>
+    <h3>1. Only one color fits</h3>
+    <p>Pick an empty tile and look at everything it can see: its row, its column and its box. If those tiles already use every color but one, the missing color must go there. Sudoku players call this a <i>naked single</i>. The very simplest case is a row, column or box with just one gap left.</p>
+    <h3>2. Only one spot left</h3>
+    <p>Pick a color that a row, column or box still needs. Cross out every empty tile there that already sees that color. If only one tile survives, the color goes there, even if that tile could take other colors on its own. This is a <i>hidden single</i>, and it is the move most beginners miss.</p>
+    <h3>Drills: prove, don't guess</h3>
+    <p>In the drills a color only lands when one of those two moves proves it. A wrong color glows the tile it clashes with. A right color that can't be proven yet is a lucky guess and doesn't land either. Each proven tile grows your streak, and a miss or a 💡 hint starts it again. Drill boards are fresh every time and can always be finished with these two moves.</p>
+    <p>Ready? <a href="../">Play today's daily puzzle</a> · <a href="../how-to-play/">Full rules and scoring</a> · <a href="../wrapped/">Wrapped 2026</a> · <a href="../printable/">Printable puzzles</a> · <a href="../rush/">Rainbow Rush</a> · <a href="../make/">Make your own puzzle</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2026 Prismku · <a href="../">Play Prismku</a> · <a href="../daily/">Daily archive</a> · <a href="../how-to-play/">How to play</a> · <a href="../quick-draw/">Quick Draw</a> · <a href="../rush/">Rainbow Rush</a> · <a href="../make/">Make a puzzle</a> · <a href="../printable/">Printable puzzles</a> · <a href="../versions/">Version history</a> · <a href="../#feedback">Feedback &amp; bugs</a></span>
+  <span>No sign-up, no tracking cookies. Progress is kept on this device.</span>
+</footer>
+<script type="module" src="./lp.js"></script>
+</body>
+</html>
