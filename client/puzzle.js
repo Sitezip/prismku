@@ -8,6 +8,17 @@ export const MODES = {
   expert: { key: 'expert', label: 'Expert', size: 9, box: [3, 3], clues: 30, base: 4000, par: 540, minMs: 30000 },
 };
 export const MODE_KEYS = Object.keys(MODES);
+// Prism X (/x/): the same four boards plus both long diagonals, which must also hold every color once.
+// Kept apart from MODES so the daily, scores and the Worker only ever accept the classic modes.
+export const XMODES = {
+  'x-easy':   { key: 'x-easy',   base: 'easy',   label: 'Easy',   size: 4, box: [2, 2], clues: 5,  diag: true },
+  'x-medium': { key: 'x-medium', base: 'medium', label: 'Medium', size: 5, box: null,   clues: 7,  diag: true },
+  'x-hard':   { key: 'x-hard',   base: 'hard',   label: 'Hard',   size: 6, box: [2, 3], clues: 11, diag: true },
+  'x-expert': { key: 'x-expert', base: 'expert', label: 'Expert', size: 9, box: [3, 3], clues: 24, diag: true },
+};
+export const modeOf = (mode) => (typeof mode === 'string' ? MODES[mode] || XMODES[mode] : mode);
+// Which long diagonals a tile sits on: 1 = main (top-left → bottom-right), 2 = anti, 3 = both (center of odd boards).
+export const diagOf = (idx, n) => { const r = Math.floor(idx / n), c = idx % n; return (r === c ? 1 : 0) | (r + c === n - 1 ? 2 : 0); };
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -35,24 +46,24 @@ function shuffle(arr, rnd) {
 }
 
 export function regionOf(idx, mode) {
-  const m = typeof mode === 'string' ? MODES[mode] : mode;
+  const m = modeOf(mode);
   if (!m.box) return -1;
   const n = m.size, [bh, bw] = m.box;
   const r = Math.floor(idx / n), c = idx % n;
   return Math.floor(r / bh) * (n / bw) + Math.floor(c / bw);
 }
 
-// Peers: cells sharing a row, column or region.
+// Peers: cells sharing a row, column or region (and, for Prism X, a long diagonal).
 const peerCache = new Map();
 export function peers(mode) {
-  const m = typeof mode === 'string' ? MODES[mode] : mode;
+  const m = modeOf(mode);
   if (peerCache.has(m.key)) return peerCache.get(m.key);
   const n = m.size, out = [];
   for (let i = 0; i < n * n; i++) {
     const r = Math.floor(i / n), c = i % n, reg = regionOf(i, m), set = new Set();
     for (let j = 0; j < n * n; j++) {
       if (j === i) continue;
-      if (Math.floor(j / n) === r || j % n === c || (reg >= 0 && regionOf(j, m) === reg)) set.add(j);
+      if (Math.floor(j / n) === r || j % n === c || (reg >= 0 && regionOf(j, m) === reg) || (m.diag && (diagOf(i, n) & diagOf(j, n)))) set.add(j);
     }
     out.push([...set]);
   }
@@ -62,7 +73,7 @@ export function peers(mode) {
 
 // Count solutions up to `limit` using bitmask backtracking with MRV.
 export function countSolutions(grid, mode, limit = 2) {
-  const m = typeof mode === 'string' ? MODES[mode] : mode;
+  const m = modeOf(mode);
   const n = m.size, P = peers(m), g = grid.slice(), full = (1 << (n + 1)) - 2;
   let count = 0;
   function cand(i) { let used = 0; for (const p of P[i]) if (g[p]) used |= 1 << g[p]; return full & ~used; }
@@ -103,8 +114,8 @@ function fillRandom(mode, rnd) {
 
 // Deterministic: same (mode, seed) => same puzzle everywhere.
 export function generate(modeKey, seed) {
-  const m = MODES[modeKey];
-  if (!m) throw new Error('bad mode');
+  const m = modeOf(modeKey);
+  if (!m || typeof modeKey !== 'string') throw new Error('bad mode');
   const rnd = mulberry32(seed);
   const solution = fillRandom(m, rnd);
   const puzzle = solution.slice();

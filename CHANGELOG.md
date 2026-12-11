@@ -2,6 +2,16 @@
 
 Every release is frozen and playable at `/v/<date>/` (see `/versions/`).
 
+## 2026-12-11 — "Prism X"
+- ✖️ New: **Prism X** at **prismku.com/x/**, Rainbow Sudoku with an X. On top of rows, columns and bold boxes, both long diagonals (dashed gold tiles) must also hold every color exactly once, like an X-Sudoku with colors.
+- 📅 Four daily boards, 4×4, 5×5 (no boxes, the diagonals do the work), 6×6 and 9×9, the same for everyone each UTC day and numbered like the daily (Prism X #42 today). Solve all four for a **Full X**. 🎲 Practice deals fresh boards any time and keeps your best time per size.
+- Every board has exactly one answer (checked by the solver with the diagonal rule) and starts with fewer colors than the classic boards: 5 on the 4×4, 24 on the 9×9.
+- ✨ A diagonal lights up with a chime when it holds every color; a repeat on a diagonal pulses red and says "repeats on a diagonal". 💡 Hint fills one tile for +15s. Progress, times and the ✓ on each size are saved on this device, so a reload picks up where you left off.
+- 🔗 **Share** copies a spoiler-free card: one colored line per size with your time (⬜ for unsolved) and the link.
+- Search and sharing: own title, description, link-preview image (`/img/og-x.png`), WebApplication/FAQ markup (what is X-Sudoku), sitemap entry; linked from the home page, every footer, How to play and the README. Works offline.
+- Developer: the puzzle engine takes an optional `diag` rule (`XMODES`, `modeOf`, `diagOf` in `client/puzzle.js`); classic modes, the daily, scores and the Worker are unchanged and still accept only the classic modes. Tests: `test/xmode.test.mjs` (unit: diagonal peers, unique deterministic daily boards whose answers fill both diagonals, diagonal clashes, share text, wiring) and `test/x-ui.test.mjs` (browser: board and diagonal tiles, diagonal clash message, solve, progress after reload, sizes, hint, practice, share text, deep links).
+- No new player tickets today; the one open GitHub issue is a third-party directory listing notice, not a game report.
+
 ## 2026-12-09 — "Prism Wrapped"
 - 🎁 New: **Prism Wrapped 2026** at **prismku.com/wrapped/**, your year of Rainbow Sudoku in color. It counts the dailies you solved and on how many days, your best streak, your **Full Rainbows** (all four sizes in one day), puzzles solved in every mode and the time you spent on color logic.
 - 🎨 **Color of the year** (the size you solved most: Red for Easy, Orange for Medium, Green for Hard, Blue for Expert) and a **puzzle persona**: Rainbow Chaser, Deep Thinker, Speed Prism, Daily Devotee, Puzzle Hunter, Logic Scholar or Prism Explorer.

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism X — diagonal color Sudoku (X-Sudoku) daily puzzle · Prismku</title>
+<meta name="description" content="Prism X is Rainbow Sudoku with an X: both long diagonals must also hold every color once. Four free daily boards, 4×4 to 9×9, the same for everyone, plus endless practice. No sign-up.">
+<meta name="theme-color" content="#120b2e">
+<link rel="canonical" href="https://prismku.com/x/">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prismku">
+<meta property="og:title" content="Prism X — Rainbow Sudoku where the diagonals count too">
+<meta property="og:description" content="Four daily diagonal color Sudoku boards, 4×4 to 9×9. No color may repeat in a row, column, box — or either diagonal. Can you get the Full X?">
+<meta property="og:url" content="https://prismku.com/x/">
+<meta property="og:image" content="https://prismku.com/img/og-x.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://prismku.com/img/og-x.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Prism X: diagonal Rainbow Sudoku","url":"https://prismku.com/x/","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A daily X-Sudoku with colors: rows, columns, boxes and both long diagonals each hold every color once."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is X-Sudoku (diagonal Sudoku)?","acceptedAnswer":{"@type":"Answer","text":"X-Sudoku adds one rule to Sudoku: the two long diagonals must also contain every symbol exactly once. In Prism X the symbols are colors."}},
+{"@type":"Question","name":"Why do diagonal puzzles need fewer clues?","acceptedAnswer":{"@type":"Answer","text":"The diagonals add constraints, so fewer starting colors are enough to force a single answer. A 4×4 Prism X can start with just five colors."}},
+{"@type":"Question","name":"Is the daily Prism X the same for everyone?","acceptedAnswer":{"@type":"Answer","text":"Yes. All four boards change at midnight UTC and are identical for every player, so you can compare times."}}]}
+]}
+</script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+main.make{max-width:540px;margin:0 auto;padding:4px 16px 20px;text-align:center}
+.make h1{margin:6px 0 2px;font-size:28px}.make h1 .grad{background:linear-gradient(90deg,var(--c1),var(--c6),var(--c3),var(--c4),var(--c2),var(--c7));-webkit-background-clip:text;background-clip:text;color:transparent}
+.make .sub{color:var(--muted);margin:0 0 10px}
+.stabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 10px}
+.stabs button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:14px}.stabs button.on{background:var(--c2);border-color:var(--c2)}
+.marena{position:relative;margin:0 auto;width:min(88vw,400px);aspect-ratio:1}
+.mboard{display:grid;width:100%;height:100%;gap:4px;padding:6px;border-radius:16px;background:var(--bg2);box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mboard.x{gap:3px}
+.mcell{border:0;border-radius:9px;background:rgba(255,255,255,.07);display:grid;place-items:center;padding:0;cursor:pointer;position:relative;transition:box-shadow .2s;min-width:0}
+.mboard.x .mcell{border-radius:6px}
+.mcell.f{background:var(--col);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.3)}
+.mcell.g::after{content:"";position:absolute;width:16%;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.28);top:9%;right:9%}
+.mcell.new{box-shadow:0 0 0 3px var(--c3),0 0 14px var(--c3)}
+.mcell.bad{box-shadow:0 0 0 3px var(--bad),0 0 14px var(--bad);animation:mbad .8s ease-in-out infinite alternate}@keyframes mbad{to{transform:scale(.92)}}
+.mcell.sel{box-shadow:0 0 0 3px #fff,0 0 16px #fff;z-index:2}
+.mcell.er{margin-right:4px}.mcell.eb{margin-bottom:4px}
+.mcell svg{width:46%;height:46%;fill:rgba(0,0,0,.45);opacity:0}body.cb .mcell.f svg{opacity:1}
+.mcell.pop{animation:mpop .25s ease-out}@keyframes mpop{from{transform:scale(.6)}}
+.mboard.clear{animation:mclear .7s ease-out}@keyframes mclear{50%{box-shadow:0 0 0 6px var(--c4),0 0 40px var(--c4)}}
+.mpal{display:flex;gap:min(8px,1.6vw);justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.mpal button{width:min(46px,9.5vw);height:min(46px,9.5vw);border-radius:50%;border:3px solid rgba(255,255,255,.35);background:var(--col);touch-action:manipulation;display:grid;place-items:center;padding:0;color:#fff;font-size:18px}
+.mpal button.on{border-color:#fff;box-shadow:0 0 0 3px var(--c3),0 0 14px #fff;transform:scale(1.1)}
+.mpal button.erase{background:rgba(255,255,255,.08)}
+.mpal button svg{width:45%;height:45%;fill:rgba(0,0,0,.4);opacity:0}body.cb .mpal button svg{opacity:1}
+.verdict{min-height:46px;margin:6px auto 8px;width:min(88vw,400px);text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-sizing:border-box}
+.verdict.good{border-color:var(--c4)}.verdict.bad{border-color:var(--bad)}.verdict.warn{border-color:var(--c3)}
+.mrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.mhud{display:flex;justify-content:center;gap:18px;color:var(--muted);font-size:14px;margin:0 0 8px}.mhud b{color:var(--text);font:700 20px ui-monospace,SFMono-Regular,Menlo,monospace}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0;text-align:left}.card h2{font-size:18px;margin:0 0 6px}.card h3{font-size:16px;margin:12px 0 4px}
+@media (prefers-reduced-motion:reduce){.mcell.pop,.mcell.bad,.mboard.clear{animation:none}}
+
+.mcell.d{background:rgba(255,214,10,.13);outline:1px dashed rgba(255,214,10,.45);outline-offset:-3px}
+.mcell.d.f{outline:2px solid rgba(255,255,255,.55);outline-offset:-4px;background:var(--col)}
+.mcell.dg{box-shadow:0 0 0 2px #fff,0 0 16px var(--c3);animation:xglow 1.2s ease-out}@keyframes xglow{from{transform:scale(1.08)}}
+.mcell.hint{box-shadow:0 0 0 3px var(--c4),0 0 14px var(--c4)}
+.xbadge{font-size:13px;color:var(--muted);margin:0 0 6px}.stabs button .ok{margin-left:4px}
+@media (prefers-reduced-motion:reduce){.mcell.dg{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg-pattern" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="../" aria-label="Prismku home">
+    <img src="../img/logo.svg" alt="" width="40" height="40">
+    <span class="brand-text"><b>Prismku</b><small>Rainbow Sudoku</small></span>
+  </a>
+  <a class="btn" style="text-decoration:none" href="../">← Puzzles</a>
+</header>
+<main class="make">
+  <h1><span aria-hidden="true">✖️</span> <span class="grad">Prism X</span></h1>
+  <p class="sub" id="sub">Rainbow Sudoku with an X: the two long diagonals (dashed gold) must also hold every color once.</p>
+  <nav class="stabs" id="ptabs" aria-label="Puzzle set">
+    <button data-p="daily" id="daily-tab">Today's X</button><button data-p="practice">Practice</button>
+  </nav>
+  <nav class="stabs" id="stabs" aria-label="Board size">
+    <button data-m="x-easy">4×4</button><button data-m="x-medium">5×5</button><button data-m="x-hard">6×6</button><button data-m="x-expert">9×9</button>
+  </nav>
+  <div class="mhud" id="mhud"><span>Time <b id="time">0:00</b></span><span>Tiles left <b id="left">0</b></span></div>
+  <div class="marena"><div class="mboard" id="mboard" role="grid" aria-label="Prism X board"></div></div>
+  <div class="mpal" id="mpal" aria-label="Colors"></div>
+  <p class="verdict" id="verdict" aria-live="polite">Tap an empty tile, then a color.</p>
+  <div class="mrow">
+    <button class="btn" id="hint">💡 Hint (+15s)</button>
+    <button class="btn" id="restart">⟲ Restart</button>
+    <button class="btn" id="next" hidden>🎲 New board</button>
+    <button class="btn primary" id="share">🔗 Share</button>
+  </div>
+
+  <section class="card" id="guide">
+    <h2>How to play Prism X</h2>
+    <p>Prism X is a <b>diagonal Sudoku</b> (also called X-Sudoku) with colors instead of numbers. Fill every tile so that no color repeats in any row, any column, any bold box — <i>and</i> either of the two long diagonals marked with dashed gold tiles. The 5×5 board has no boxes, so its diagonals do the heavy lifting.</p>
+    <h3>Why the X changes everything</h3>
+    <p>Each diagonal tile has extra neighbors far across the board. A color in one corner rules out the opposite corner, and the center tile of the 5×5 sits on both diagonals at once. That is why Prism X boards start with fewer colors than the classic ones and still have exactly one answer.</p>
+    <h3>Tips</h3>
+    <p>Start where the diagonals cross boxes: a diagonal tile sees its row, column, box and diagonal, so it often has a single color left. When a diagonal is complete with every color, it lights up white. Stuck? 💡 Hint fills one tile for a 15-second penalty.</p>
+    <h3>Daily and practice</h3>
+    <p>Today's X gives everyone the same four boards, from 4×4 to 9×9, changing at midnight UTC. Solve all four for a <b>Full X</b> and share your times. Practice deals a fresh board whenever you like. Your progress stays on this device.</p>
+    <p>More: <a href="../">Today's daily puzzle</a> · <a href="../rush/">Rainbow Rush</a> · <a href="../learn/">Prism Academy</a> · <a href="../make/">Prism Studio</a> · <a href="../wrapped/">Wrapped 2026</a> · <a href="../how-to-play/">How to play</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2026 Prismku · <a href="../">Play Prismku</a> · <a href="../daily/">Daily archive</a> · <a href="../how-to-play/">How to play</a> · <a href="../quick-draw/">Quick Draw</a> · <a href="../rush/">Rainbow Rush</a> · <a href="../learn/">Learn</a> · <a href="../make/">Make a puzzle</a> · <a href="../printable/">Printable puzzles</a> · <a href="../versions/">Version history</a> · <a href="../#feedback">Feedback &amp; bugs</a></span>
+  <span>No sign-up, no tracking cookies. Your Prism X progress is kept on this device.</span>
+</footer>
+<script type="module" src="./xp.js"></script>
+</body>
+</html>
