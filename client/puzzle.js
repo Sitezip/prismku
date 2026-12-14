@@ -47,6 +47,7 @@ function shuffle(arr, rnd) {
 
 export function regionOf(idx, mode) {
   const m = modeOf(mode);
+  if (m.regions) return m.regions[idx]; // Prism Jigsaw: irregular regions, one id per tile
   if (!m.box) return -1;
   const n = m.size, [bh, bw] = m.box;
   const r = Math.floor(idx / n), c = idx % n;
@@ -58,6 +59,7 @@ const peerCache = new Map();
 export function peers(mode) {
   const m = modeOf(mode);
   if (peerCache.has(m.key)) return peerCache.get(m.key);
+  if (peerCache.size > 64) peerCache.clear(); // jigsaw boards each get their own key; keep the cache small
   const n = m.size, out = [];
   for (let i = 0; i < n * n; i++) {
     const r = Math.floor(i / n), c = i % n, reg = regionOf(i, m), set = new Set();

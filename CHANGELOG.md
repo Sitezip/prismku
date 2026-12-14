@@ -2,6 +2,16 @@
 
 Every release is frozen and playable at `/v/<date>/` (see `/versions/`).
 
+## 2026-12-14 — "Prism Jigsaw"
+- 🧩 New: **Prism Jigsaw** at **prismku.com/jigsaw/**, Rainbow Sudoku with puzzle pieces. The square boxes are replaced by irregular, jigsaw-shaped pieces with bold white walls and soft shades. No color may repeat in any row, any column or any piece (Jigsaw / irregular / Squiggly Sudoku, with colors).
+- 📅 Four daily boards, **5×5, 6×6, 7×7 and 9×9**, the same for everyone each UTC day and numbered like the daily (Prism Jigsaw #45 today). The piece shapes are new every day, and because pieces can be any shape, the 5×5 and 7×7 get regions too (the 7×7 is a brand-new size with 7 colors). Solve all four for a **Full Jigsaw**. 🎲 Practice deals fresh boards and fresh pieces any time and keeps your best time per size.
+- Every board has exactly one answer (checked by the solver with the piece rule); every piece is one connected shape the size of a row and never just a plain row or column.
+- ✨ A piece lights up with a chime when it holds every color; a repeat inside a piece pulses red and says "repeats inside its puzzle piece". 💡 Hint fills one tile for +15s. Progress, times and the ✓ on each size are saved on this device.
+- 🔗 **Share** copies a spoiler-free card: one colored line per size with your time (⬜ for unsolved) and the link.
+- Search and sharing: own title, description, link-preview image (`/img/og-jigsaw.png`, drawn from a practice board so it spoils nothing), WebApplication/FAQ markup (what is Jigsaw Sudoku), sitemap entry; linked from the home page, every footer, How to play, Prism X and the README. Works offline.
+- Developer: the puzzle engine's `regionOf` accepts a mode with a `regions` map (one id per tile), so `peers`, `countSolutions`, `conflicts` and `isSolved` work on any layout; classic modes, the daily, scores and the Worker are unchanged. New `client/jigsaw.js` (layout generator, MRV fill, unique boards, piece clashes, walls, tints, share text). Tests: `test/jigsaw.test.mjs` (unit: valid connected layouts that vary, unique deterministic daily boards whose answers fill every piece, new shapes each day, piece-only clashes, walls, neighbor tints, share text, wiring) and `test/jigsaw-ui.test.mjs` (browser: shared daily board and pieces, walls drawn, piece clash message, solve, progress after reload, 7×7/9×9 palettes, hint, practice, share text, deep links, SEO tags).
+- No new player tickets today; the one open GitHub issue is a third-party directory listing notice, not a game report.
+
 ## 2026-12-11 — "Prism X"
 - ✖️ New: **Prism X** at **prismku.com/x/**, Rainbow Sudoku with an X. On top of rows, columns and bold boxes, both long diagonals (dashed gold tiles) must also hold every color exactly once, like an X-Sudoku with colors.
 - 📅 Four daily boards, 4×4, 5×5 (no boxes, the diagonals do the work), 6×6 and 9×9, the same for everyone each UTC day and numbered like the daily (Prism X #42 today). Solve all four for a **Full X**. 🎲 Practice deals fresh boards any time and keeps your best time per size.
