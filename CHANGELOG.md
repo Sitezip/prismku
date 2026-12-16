@@ -2,6 +2,17 @@
 
 Every release is frozen and playable at `/v/<date>/` (see `/versions/`).
 
+## 2026-12-16 — "Prism Blink"
+- 👁️ New: **Prism Blink** at **prismku.com/blink/**, Rainbow Sudoku from memory (straight from the box: "match logic with visual memory… keeps you thinking and blinking"). The starting colors glow for a few seconds with a rainbow countdown, then **blink out** and become hidden **?** tiles. They still count: solve the rest of the board while remembering where they were.
+- Look time grows with the board: 6s on the 4×4, 9s on the 5×5, 14s on the 6×6, 30s on the 9×9. Tap ▶ **Ready** (or Enter) to blink early; the clock only starts when the colors disappear. Once they have blinked out, a reload won't bring them back.
+- Clashes between your own tiles pulse red as usual, but a clash with a hidden color stays secret: that is the memory test. If the board is full but not solved, Prism Blink tells you something is fighting a color you can't see.
+- 👁 **Peek** flashes the hidden colors back for 1.5s (+10s) and pulses any of your tiles that clash with them. 💡 Hint fills one tile (+15s). A solve with no peeks and no hints earns a ✨.
+- 📅 Four daily boards, **4×4, 5×5, 6×6, 9×9**, the same for everyone each UTC day and numbered like the daily (Prism Blink #47 today), different from the classic daily boards. Solve all four for a **Full Blink**, all four with ✨ for **Total Recall**. 🎲 Practice deals fresh boards and keeps your best time per size.
+- 🔗 **Share** copies a spoiler-free card: one line per size with your time and ✨ or 👁×peeks.
+- Search and sharing: own title, description, link-preview image (`/img/og-blink.png`), WebApplication/FAQ markup (what is memory Sudoku), sitemap entry; linked from the home page, every footer, How to play, Prism X, Prism Jigsaw and the README. Works offline.
+- Developer: new `client/blink.js` (daily boards, visible-only clashes, hidden clashes, board status, ratings, share text) and `client/blink/`. Tests: `test/blink.test.mjs` (unit: unique deterministic daily boards that differ from the classic daily, hidden clashes stay secret, full-but-wrong status, ratings, share text, wiring) and `test/blink-ui.test.mjs` (browser: look phase, Ready, hidden tiles locked, secret clash revealed by a peek, peek penalty, no second look after reload, ✨ solve, auto blink after the countdown, practice, sizes, share text, deep links, SEO tags).
+- No new player tickets today; the one open GitHub issue is a third-party directory listing notice, not a game report.
+
 ## 2026-12-14 — "Prism Jigsaw"
 - 🧩 New: **Prism Jigsaw** at **prismku.com/jigsaw/**, Rainbow Sudoku with puzzle pieces. The square boxes are replaced by irregular, jigsaw-shaped pieces with bold white walls and soft shades. No color may repeat in any row, any column or any piece (Jigsaw / irregular / Squiggly Sudoku, with colors).
 - 📅 Four daily boards, **5×5, 6×6, 7×7 and 9×9**, the same for everyone each UTC day and numbered like the daily (Prism Jigsaw #45 today). The piece shapes are new every day, and because pieces can be any shape, the 5×5 and 7×7 get regions too (the 7×7 is a brand-new size with 7 colors). Solve all four for a **Full Jigsaw**. 🎲 Practice deals fresh boards and fresh pieces any time and keeps your best time per size.

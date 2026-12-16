@@ -1,0 +1,12 @@
+{
+  "day": "2026-12-16",
+  "title": "Prism Blink",
+  "notes": [
+    "👁️ New: Prism Blink at /blink/ — Rainbow Sudoku from memory: the starting colors glow for a few seconds, then blink out and stay hidden",
+    "Four daily boards (4×4, 5×5, 6×6, 9×9), the same for everyone; Practice deals fresh ones",
+    "👁 Peek (+10s) flashes the hidden colors back; clashes with hidden colors stay secret until you peek",
+    "✨ for a no-peek, no-hint solve; Full Blink and Total Recall share cards",
+    "Link-preview image, FAQ markup, sitemap; linked from home, footers, How to play"
+  ],
+  "frozenAt": "2026-12-16T19:03:28.037Z"
+}
