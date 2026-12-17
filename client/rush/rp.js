@@ -59,7 +59,9 @@ function freshRun() {
 function renderBoard(anim = -1, cls = 'pop') {
   const b = S.run.board, n = b.size;
   const el = $('#rboard');
-  el.style.gridTemplateColumns = `repeat(${n},1fr)`;
+  // Equal rows as well as columns: auto rows sized to their content, so a row with no colored tile
+  // squished flat next to rows holding colored tiles (ticket #14).
+  el.style.gridTemplateColumns = el.style.gridTemplateRows = `repeat(${n}, minmax(0, 1fr))`;
   const hide = S.phase === 'idle'; // don't preview the boards before the clock starts
   el.innerHTML = b.grid.map((v, i) => {
     if (hide) v = 0;

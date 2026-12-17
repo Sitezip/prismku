@@ -49,7 +49,9 @@ function render(flash = {}) {
   const n = MODES[S.mode].size, el = $('#mboard'), play = S.view === 'play';
   const bad = conflicts(S.grid, S.mode);
   el.classList.toggle('x', n === 9);
-  el.style.gridTemplateColumns = `repeat(${n},1fr)`;
+  // Equal rows as well as columns: auto rows sized to their content, so a row with no colored tile
+  // squished flat next to rows holding colored tiles (ticket #14).
+  el.style.gridTemplateColumns = el.style.gridTemplateRows = `repeat(${n}, minmax(0, 1fr))`;
   el.innerHTML = S.grid.map((v, i) => {
     const e = edges(i, S.mode), given = play && S.puzzle[i];
     const cls = ['mcell', v ? 'f' : '', given ? 'g' : '', !play && S.fresh.has(i) ? 'new' : '', bad.has(i) ? 'bad' : '', play && i === S.sel ? 'sel' : '',

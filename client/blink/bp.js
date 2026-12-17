@@ -104,7 +104,9 @@ function render(flash = {}) {
   const bad = visibleConflicts(S.grid, S.board.puzzle, S.key);
   const hbad = peeking() || S.done ? hiddenClashes(S.grid, S.board.puzzle, S.key) : new Set();
   el.classList.toggle('x', n === 9); el.classList.toggle('look', S.phase === 'look'); el.classList.toggle('peek', S.phase === 'play' && peeking());
-  el.style.gridTemplateColumns = `repeat(${n},1fr)`;
+  // Equal rows as well as columns: auto rows sized to their content, so a row with no colored tile
+  // squished flat next to rows holding colored tiles (ticket #14).
+  el.style.gridTemplateColumns = el.style.gridTemplateRows = `repeat(${n}, minmax(0, 1fr))`;
   el.innerHTML = S.grid.map((v, i) => {
     const e = edges(i, S.key), given = S.board.puzzle[i], hidden = given && !show, vis = hidden ? 0 : v;
     const cls = ['mcell', vis ? 'f' : '', given ? 'g' : '', hidden ? 'h' : '', hidden && flash.blink ? 'bo' : '', bad.has(i) || hbad.has(i) ? 'bad' : '', i === S.sel ? 'sel' : '',

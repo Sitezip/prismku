@@ -55,7 +55,9 @@ function lane(i, j, mode) {
 }
 function renderBoard(flash = {}) {
   const { mode, grid, givens } = S.board, n = MODES[mode].size, el = $('#lboard');
-  el.style.gridTemplateColumns = `repeat(${n},1fr)`;
+  // Equal rows as well as columns: auto rows sized to their content, so a row with no colored tile
+  // squished flat next to rows holding colored tiles (ticket #14).
+  el.style.gridTemplateColumns = el.style.gridTemplateRows = `repeat(${n}, minmax(0, 1fr))`;
   el.innerHTML = grid.map((v, i) => {
     const e = edges(i, mode), cls = ['lcell', v ? 'f' : '', givens.has(i) ? 'g' : '', i === S.sel ? 'sel' : '', S.sel >= 0 && i !== S.sel && lane(i, S.sel, mode) ? 'lane' : '',
       e.right ? 'er' : '', e.bottom ? 'eb' : '', flash.wit?.includes(i) ? 'wit' : '', flash.pop === i ? 'pop' : '', flash.miss === i ? 'miss' : ''].filter(Boolean).join(' ');
