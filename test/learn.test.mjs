@@ -68,7 +68,7 @@ assert.deepEqual(p, { done: ['last'], best: 2, proofs: 3, boards: 1 });
 assert.equal(shareText(p), '🎓 Prism Academy 🟩⬜⬜⬜ 1/4 lessons\n🔥 Best proof streak: 2 · 3 tiles proven · 1 boards\nhttps://prismku.com/learn/');
 assert.ok(shareText(p).length < 200);
 // Wiring: sitemap, offline cache, footers, home promo, how-to-play.
-assert.ok(readFileSync('scripts/build.mjs', 'utf8').includes('${SITE}/learn/'), 'sitemap lists /learn/');
+assert.ok(readFileSync('scripts/build.mjs', 'utf8').includes("'/learn/'"), 'sitemap lists /learn/');
 assert.ok(readFileSync('client/sw.js', 'utf8').includes("'/learn/lp.js'"), 'offline cache');
 assert.ok(readFileSync('scripts/site-footer.mjs', 'utf8').includes("'/learn/'"), 'site footer');
 assert.ok(readFileSync('client/index.html', 'utf8').includes('href="./learn/"'), 'home promo');

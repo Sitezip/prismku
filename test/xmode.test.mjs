@@ -53,7 +53,7 @@ assert.ok(MODES.easy && !MODES['x-easy'], 'X modes are not classic modes');
 console.log('xmode tests ok');
 // Wiring: sitemap, offline cache, footers, home promo, how-to-play, OG image.
 import { readFileSync, existsSync } from 'node:fs';
-assert.ok(readFileSync('scripts/build.mjs', 'utf8').includes('/x/</loc>'), 'sitemap');
+assert.ok(readFileSync('scripts/build.mjs', 'utf8').includes("'/x/'"), 'sitemap');
 assert.ok(readFileSync('client/sw.js', 'utf8').includes("'/x/xp.js'") && readFileSync('client/sw.js', 'utf8').includes("'/xmode.js'"), 'offline cache');
 assert.ok(readFileSync('scripts/site-footer.mjs', 'utf8').includes("'/x/'"), 'site footer');
 assert.ok(readFileSync('client/index.html', 'utf8').includes('class="qd-promo x-promo" href="./x/"'), 'home promo');

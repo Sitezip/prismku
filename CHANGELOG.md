@@ -2,6 +2,14 @@
 
 Every release is frozen and playable at `/v/<date>/` (see `/versions/`).
 
+## 2026-12-17 — "Found in Search"
+- 🔎 SEO tune-up for the marketing push (only `/` and `/how-to-play/` were showing in Google so far). Every mode page was already in the sitemap and linked from the home page, so this release cleans up the signals crawlers use.
+- `sitemap.xml` now gives every page a real `<lastmod>` date and a priority. The 28 frozen snapshots `/v/<day>/` were removed from it because they declare `canonical https://prismku.com/`, and sitemaps should list only canonical URLs. They are still linked from `/versions/`.
+- `/daily/sitemap.xml` now has `<lastmod>` too: each past day uses the next day (when its answers appear), and today uses today.
+- Rainbow Rush and Quick Draw gained structured data (WebApplication + FAQ), which the other modes already had. `/versions/` gained the Open Graph and Twitter tags it was missing.
+- The footer on every mode page (Rush, Quick Draw, Academy, Studio, X, Jigsaw, Blink, Wrapped) now links to every other mode, so crawlers and players can hop between them.
+- New `docs/MARKETING.md`: baseline stats, existing listings, Search Console status, a verified directory submission queue with ready-to-paste copy, and the launch sequence.
+
 ## 2026-12-16 — "Prism Blink"
 - 👁️ New: **Prism Blink** at **prismku.com/blink/**, Rainbow Sudoku from memory (straight from the box: "match logic with visual memory… keeps you thinking and blinking"). The starting colors glow for a few seconds with a rainbow countdown, then **blink out** and become hidden **?** tiles. They still count: solve the rest of the board while remembering where they were.
 - Look time grows with the board: 6s on the 4×4, 9s on the 5×5, 14s on the 6×6, 30s on the 9×9. Tap ▶ **Ready** (or Enter) to blink early; the clock only starts when the colors disappear. Once they have blinked out, a reload won't bring them back.

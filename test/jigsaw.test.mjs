@@ -74,7 +74,7 @@ assert.ok(MODES.easy && !MODES['j-5'], 'jigsaw modes are not classic modes (the 
 console.log('jigsaw tests ok');
 
 // Wiring.
-assert.ok(readFileSync('scripts/build.mjs', 'utf8').includes('/jigsaw/</loc>'), 'sitemap');
+assert.ok(readFileSync('scripts/build.mjs', 'utf8').includes("'/jigsaw/'"), 'sitemap');
 const sw = readFileSync('client/sw.js', 'utf8');
 assert.ok(sw.includes("'/jigsaw/jp.js'") && sw.includes("'/jigsaw.js'") && sw.includes("'/jigsaw/'"), 'offline cache');
 assert.ok(readFileSync('scripts/site-footer.mjs', 'utf8').includes("'/jigsaw/'"), 'site footer');

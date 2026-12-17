@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism Blink — memory color Sudoku daily puzzle · Prismku</title>
+<meta name="description" content="Prism Blink is Rainbow Sudoku from memory: the starting colors glow for a few seconds, then blink out. Solve the board without seeing them. Four free daily boards, 4×4 to 9×9, plus endless practice. No sign-up.">
+<meta name="theme-color" content="#120b2e">
+<link rel="canonical" href="https://prismku.com/blink/">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prismku">
+<meta property="og:title" content="Prism Blink — Rainbow Sudoku from memory">
+<meta property="og:description" content="Memorize the colors, then they blink out. Four daily memory Sudoku boards, 4×4 to 9×9. Can you get Total Recall with no peeks?">
+<meta property="og:url" content="https://prismku.com/blink/">
+<meta property="og:image" content="https://prismku.com/img/og-blink.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://prismku.com/img/og-blink.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Prism Blink: memory Rainbow Sudoku","url":"https://prismku.com/blink/","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A daily memory Sudoku with colors: memorize the starting colors before they disappear, then solve the board from memory and logic."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is memory Sudoku?","acceptedAnswer":{"@type":"Answer","text":"In memory Sudoku the starting clues are shown only briefly. After they disappear they still count, so you solve the rest of the board while remembering where they were. In Prism Blink the clues are colors."}},
+{"@type":"Question","name":"Is memory Sudoku good brain training?","acceptedAnswer":{"@type":"Answer","text":"It works two skills at once: short-term visual memory to hold the hidden colors, and logic to place the rest. Small boards are quick warm-ups; the 9×9 is a real challenge."}},
+{"@type":"Question","name":"What happens if I forget a color?","acceptedAnswer":{"@type":"Answer","text":"Tap Peek to flash the hidden colors back for a moment. It adds 10 seconds and shows on your share card, so a perfect no-peek solve earns a sparkle."}}]}
+]}
+</script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+main.make{max-width:540px;margin:0 auto;padding:4px 16px 20px;text-align:center}
+.make h1{margin:6px 0 2px;font-size:28px}.make h1 .grad{background:linear-gradient(90deg,var(--c1),var(--c6),var(--c3),var(--c4),var(--c2),var(--c7));-webkit-background-clip:text;background-clip:text;color:transparent}
+.make .sub{color:var(--muted);margin:0 0 10px}
+.stabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 10px}
+.stabs button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:14px}.stabs button.on{background:var(--c2);border-color:var(--c2)}
+.marena{position:relative;margin:0 auto;width:min(88vw,400px);aspect-ratio:1}
+.mboard{display:grid;width:100%;height:100%;gap:4px;padding:6px;border-radius:16px;background:var(--bg2);box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mboard.x{gap:3px}
+.mcell{border:0;border-radius:9px;background:rgba(255,255,255,.07);display:grid;place-items:center;padding:0;cursor:pointer;position:relative;transition:box-shadow .2s;min-width:0}
+.mboard.x .mcell{border-radius:6px}
+.mcell.f{background:var(--col);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.3)}
+.mcell.g::after{content:"";position:absolute;width:16%;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.28);top:9%;right:9%}
+.mcell.new{box-shadow:0 0 0 3px var(--c3),0 0 14px var(--c3)}
+.mcell.bad{box-shadow:0 0 0 3px var(--bad),0 0 14px var(--bad);animation:mbad .8s ease-in-out infinite alternate}@keyframes mbad{to{transform:scale(.92)}}
+.mcell.sel{box-shadow:0 0 0 3px #fff,0 0 16px #fff;z-index:2}
+.mcell.er{margin-right:4px}.mcell.eb{margin-bottom:4px}
+.mcell svg{width:46%;height:46%;fill:rgba(0,0,0,.45);opacity:0}body.cb .mcell.f svg{opacity:1}
+.mcell.pop{animation:mpop .25s ease-out}@keyframes mpop{from{transform:scale(.6)}}
+.mboard.clear{animation:mclear .7s ease-out}@keyframes mclear{50%{box-shadow:0 0 0 6px var(--c4),0 0 40px var(--c4)}}
+.mpal{display:flex;gap:min(8px,1.6vw);justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.mpal button{width:min(46px,9.5vw);height:min(46px,9.5vw);border-radius:50%;border:3px solid rgba(255,255,255,.35);background:var(--col);touch-action:manipulation;display:grid;place-items:center;padding:0;color:#fff;font-size:18px}
+.mpal button.on{border-color:#fff;box-shadow:0 0 0 3px var(--c3),0 0 14px #fff;transform:scale(1.1)}
+.mpal button.erase{background:rgba(255,255,255,.08)}
+.mpal button svg{width:45%;height:45%;fill:rgba(0,0,0,.4);opacity:0}body.cb .mpal button svg{opacity:1}
+.verdict{min-height:46px;margin:6px auto 8px;width:min(88vw,400px);text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-sizing:border-box}
+.verdict.good{border-color:var(--c4)}.verdict.bad{border-color:var(--bad)}.verdict.warn{border-color:var(--c3)}
+.mrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.mhud{display:flex;justify-content:center;gap:18px;color:var(--muted);font-size:14px;margin:0 0 8px}.mhud b{color:var(--text);font:700 20px ui-monospace,SFMono-Regular,Menlo,monospace}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0;text-align:left}.card h2{font-size:18px;margin:0 0 6px}.card h3{font-size:16px;margin:12px 0 4px}
+@media (prefers-reduced-motion:reduce){.mcell.pop,.mcell.bad,.mboard.clear{animation:none}}
+
+.mcell.h{background:repeating-linear-gradient(135deg,rgba(255,255,255,.1) 0 5px,rgba(255,255,255,.03) 5px 10px);outline:1px solid rgba(255,255,255,.22);outline-offset:-3px;cursor:help}
+.mcell.h::before{content:"?";color:rgba(255,255,255,.45);font:800 clamp(12px,3.4vw,20px) system-ui,sans-serif}
+.mcell.bo{animation:blinkout .6s ease-in}@keyframes blinkout{0%{transform:scale(1.12);background:#fff;box-shadow:0 0 18px #fff}100%{transform:scale(1)}}
+.mboard.look .mcell.g{animation:lookglow 1.6s ease-in-out infinite alternate}@keyframes lookglow{to{box-shadow:0 0 0 2px #fff,0 0 16px var(--col)}}
+.mboard.peek{box-shadow:0 0 0 3px var(--c3),0 0 26px var(--c3)}
+.mcell.hint{box-shadow:0 0 0 3px var(--c4),0 0 14px var(--c4)}
+.lookbar{width:min(88vw,400px);height:8px;margin:0 auto 8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}.lookbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--c1),var(--c6),var(--c3),var(--c4),var(--c2),var(--c7));transition:width .2s linear}
+.stabs button .ok{margin-left:4px}
+@media (prefers-reduced-motion:reduce){.mcell.bo,.mboard.look .mcell.g{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg-pattern" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="../" aria-label="Prismku home">
+    <img src="../img/logo.svg" alt="" width="40" height="40">
+    <span class="brand-text"><b>Prismku</b><small>Rainbow Sudoku</small></span>
+  </a>
+  <a class="btn" style="text-decoration:none" href="../">← Puzzles</a>
+</header>
+<main class="make">
+  <h1><span aria-hidden="true">👁️</span> <span class="grad">Prism Blink</span></h1>
+  <p class="sub" id="sub">Rainbow Sudoku from memory: the starting colors glow for a few seconds, then blink out.</p>
+  <nav class="stabs" id="ptabs" aria-label="Puzzle set">
+    <button data-p="daily" id="daily-tab">Today's Blink</button><button data-p="practice">Practice</button>
+  </nav>
+  <nav class="stabs" id="stabs" aria-label="Board size">
+    <button data-m="easy">4×4</button><button data-m="medium">5×5</button><button data-m="hard">6×6</button><button data-m="expert">9×9</button>
+  </nav>
+  <div class="mhud" id="mhud"><span><span id="tlabel">Time</span> <b id="time">0:00</b></span><span>Tiles left <b id="left">0</b></span><span>Peeks <b id="peeks">0</b></span></div>
+  <div class="lookbar" id="lookbar"><i id="lookfill"></i></div>
+  <div class="marena"><div class="mboard" id="mboard" role="grid" aria-label="Prism Blink board"></div></div>
+  <div class="mpal" id="mpal" aria-label="Colors"></div>
+  <p class="verdict" id="verdict" aria-live="polite">Memorize the colors.</p>
+  <div class="mrow">
+    <button class="btn primary" id="ready">▶ Ready</button>
+    <button class="btn" id="peek" hidden>👁 Peek (+10s)</button>
+    <button class="btn" id="hint">💡 Hint (+15s)</button>
+    <button class="btn" id="restart">⟲ Restart</button>
+    <button class="btn" id="next" hidden>🎲 New board</button>
+    <button class="btn primary" id="share">🔗 Share</button>
+  </div>
+
+  <section class="card" id="guide">
+    <h2>How to play Prism Blink</h2>
+    <p>Prism Blink is a <b>memory Sudoku</b> with colors instead of numbers. When a board opens, its starting colors glow for a few seconds (6 on the 4×4, up to 30 on the 9×9). Then they <b>blink out</b> and turn into hidden <b>?</b> tiles. They still count: fill every other tile so that no color repeats in any row, any column or bold box, remembering where the hidden colors were.</p>
+    <h3>What you can and can't see</h3>
+    <p>A clash between two of your own tiles pulses red as usual. A clash with a hidden color stays secret, which is the memory test. If the board is full but not solved, something is fighting a color you can't see. Tap 👁 <b>Peek</b> to flash the hidden colors back for a second and a half; any of your tiles that clash with them pulse while they show. Each peek adds 10 seconds.</p>
+    <h3>Tips</h3>
+    <p>Don't try to memorize every tile. Remember patterns: "red in both top corners of the boxes", "the middle row has blue and green". Use the countdown to solve a few tiles in your head, then tap ▶ <b>Ready</b> early to save time. Stuck? 💡 Hint fills one tile for 15 seconds.</p>
+    <h3>Daily and practice</h3>
+    <p>Today's Blink gives everyone the same four boards, from 4×4 to 9×9, changing at midnight UTC. A solve with no peeks and no hints earns a ✨. Solve all four for a <b>Full Blink</b>, or all four with ✨ for <b>Total Recall</b>, and share your card. Practice deals a fresh board whenever you like. Your progress stays on this device, and once the colors have blinked out, reloading won't bring them back.</p>
+    <p>More: <a href="../">Today's daily puzzle</a> · <a href="../x/">Prism X</a> · <a href="../jigsaw/">Prism Jigsaw</a> · <a href="../rush/">Rainbow Rush</a> · <a href="../learn/">Prism Academy</a> · <a href="../make/">Prism Studio</a> · <a href="../how-to-play/">How to play</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2026 Prismku · <a href="../">Play Prismku</a> · <a href="../daily/">Daily archive</a> · <a href="../how-to-play/">How to play</a> · <a href="../quick-draw/">Quick Draw</a> · <a href="../rush/">Rainbow Rush</a> · <a href="../make/">Make a puzzle</a> · <a href="../x/">Prism X</a> · <a href="../jigsaw/">Prism Jigsaw</a> · <a href="../learn/">Learn</a> · <a href="../wrapped/">Wrapped 2026</a> · <a href="../printable/">Printable puzzles</a> · <a href="../versions/">Version history</a> · <a href="../#feedback">Feedback &amp; bugs</a></span>
+  <span>No sign-up, no tracking cookies. Your Prism Blink progress is kept on this device.</span>
+</footer>
+<script type="module" src="./bp.js"></script>
+</body>
+</html>

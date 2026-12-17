@@ -92,7 +92,7 @@ export function indexPage(ctx) {
 
 export function sitemap(ctx) {
   const days = archiveDays(ctx.launch, ctx.today);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/daily/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>\n${days.map(d => `<url><loc>${SITE}/daily/${d}/</loc>${d === ctx.today ? '<changefreq>daily</changefreq>' : ''}</url>`).join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/daily/</loc><lastmod>${ctx.today}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>\n${days.map(d => `<url><loc>${SITE}/daily/${d}/</loc><lastmod>${d < ctx.today ? addDay(d, 1) : d}</lastmod>${d === ctx.today ? '<changefreq>daily</changefreq>' : ''}</url>`).join('\n')}\n</urlset>\n`;
 }
 
 // Worker entry for /daily and /daily/*. Returns a Response; unknown or future days get the site 404 page.

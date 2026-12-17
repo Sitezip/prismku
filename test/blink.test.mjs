@@ -58,7 +58,7 @@ assert.match(shareText({ day: '2026-12-16', practice: { key: 'medium', ms: 65000
 console.log('blink tests ok');
 
 // Wiring: sitemap, offline cache, footers, home promo, how-to-play, OG image, README.
-assert.ok(readFileSync('scripts/build.mjs', 'utf8').includes('/blink/</loc>'), 'sitemap');
+assert.ok(readFileSync('scripts/build.mjs', 'utf8').includes("'/blink/'"), 'sitemap');
 const sw = readFileSync('client/sw.js', 'utf8'); assert.ok(sw.includes("'/blink/bp.js'") && sw.includes("'/blink.js'"), 'offline cache');
 assert.ok(readFileSync('scripts/site-footer.mjs', 'utf8').includes("'/blink/'"), 'site footer');
 assert.ok(readFileSync('client/index.html', 'utf8').includes('class="qd-promo blink-promo" href="./blink/"'), 'home promo');
