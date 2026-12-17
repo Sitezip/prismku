@@ -1,0 +1,33 @@
+# Prismku
+
+> Prismku is a free, browser-based Rainbow Sudoku (color Sudoku): fill the grid with colors so that no color repeats in any row, column or bold box. It offers daily puzzles, several puzzle modes, interactive lessons, printable worksheets and a puzzle maker. No account, sign-up or download is required.
+
+Rules: Rainbow Sudoku is Sudoku with colors instead of numbers. Every puzzle has exactly one solution and can be solved by logic alone. The main game's boards are Easy 4×4 (four colors, 2×2 boxes), Medium 5×5 (five colors, rows and columns only), Hard 6×6 (six colors, 2×3 boxes) and Expert 9×9 (nine colors, 3×3 boxes). Daily puzzles are the same for everyone and change at midnight UTC. Progress is kept on the player's device. There are no tracking cookies.
+
+## Core Game & Daily Puzzles
+
+- [Prismku — daily Rainbow Sudoku](https://prismku.com/): Today's daily color puzzle in four sizes (4×4 to 9×9), plus Free play boards. Features include notes (pencil marks), hints, undo, a spotlight for one color, personal best times, solve replay, leaderboards and a colorblind mode.
+- [Daily puzzle archive](https://prismku.com/daily/): Every past Prismku daily since launch on October 31, 2026, replayable in Easy, Medium, Hard and Expert, with answers.
+
+## Game Modes
+
+- [Rainbow Rush](https://prismku.com/rush/): A two-minute time attack. Clear as many Rainbow Sudoku boards as you can; boards climb from Easy 4×4 to Hard 6×6, and a wrong color costs 3 seconds. "Today's Rush" deals the same boards to everyone and has a daily leaderboard; Practice deals a new run each time.
+- [Quick Draw](https://prismku.com/quick-draw/): A color reaction test. After a random wait, a 2×2 rainbow box appears with one tile empty; tap the missing color as fast as possible. Timed to the millisecond, with a leaderboard.
+- [Prism X](https://prismku.com/x/): Diagonal color Sudoku (X-Sudoku). Both long diagonals must also hold every color once. Four daily boards from 4×4 to 9×9, plus endless practice.
+- [Prism Jigsaw](https://prismku.com/jigsaw/): Jigsaw (irregular) Sudoku in color, with puzzle-piece regions instead of square boxes and new shapes every day. Four daily boards: 5×5, 6×6, 7×7 and 9×9, plus endless practice.
+- [Prism Blink](https://prismku.com/blink/): Memory Rainbow Sudoku. The starting colors glow for a countdown, then blink out, and you solve the board from memory. Four daily boards from 4×4 to 9×9, with a Peek option, plus practice.
+
+## Learning & Tools
+
+- [How to play Rainbow Sudoku](https://prismku.com/how-to-play/): The rules for each board size, controls, beginner strategy, notes, hints and scoring.
+- [Prism Academy](https://prismku.com/learn/): Four short interactive lessons on the two moves that solve every board (only one color fits, only one spot left), followed by endless drills on 4×4, 5×5 and 6×6 boards.
+- [Printable Rainbow Sudoku](https://prismku.com/printable/): Free printable color Sudoku worksheets in 4×4, 5×5, 6×6 and 9×9, with symbols for black-and-white printing and colorblind players, a low-ink crayon version and answer keys.
+- [Prism Studio](https://prismku.com/make/): A puzzle maker. Paint starting colors onto a 4×4, 5×5, 6×6 or 9×9 grid; it checks live that the puzzle has exactly one solution, then you share it as a link.
+- [Prism Wrapped 2026](https://prismku.com/wrapped/): A year-in-review of a player's 2026 games (dailies solved, best streak, Full Rainbows, color of the year, puzzle persona), built in the browser from that device's games.
+- [Version history](https://prismku.com/versions/): Every past edition of Prismku, frozen and still playable.
+
+## Sitemaps
+
+- [Sitemap](https://prismku.com/sitemap.xml): Main sitemap of the canonical pages.
+- [Daily archive sitemap](https://prismku.com/daily/sitemap.xml): Sitemap of the daily archive and each past daily puzzle page.
+- [robots.txt](https://prismku.com/robots.txt): Crawler rules, which point to both sitemaps.
