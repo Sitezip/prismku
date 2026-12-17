@@ -6,3 +6,5 @@
   Cache-Control: public, max-age=604800
 /sw.js
   Cache-Control: no-cache
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
