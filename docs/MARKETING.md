@@ -20,11 +20,11 @@ Prepare ready-to-paste copy and links; Jake submits or approves. Stay on the Clo
 | GitHub | https://github.com/Sitezip/prismku | Public repo. Issue #5 is a third-party vetted.host listing notice, still open for Jake. |
 
 ## Google Search Console / Bing
-- Cloudflare DNS for prismku.com (read Dec 17, 2026): no `google-site-verification` TXT, no Bing (`msvalidate`) TXT, no IndexNow key.
-  The zone has only email records (MX, SPF, DKIM, DMARC) plus proxied AAAA records for the apex and www.
-- The home page has no `google-site-verification` meta tag, and /BingSiteAuth.xml returns 404.
-- **Conclusion: Search Console is not verified through DNS or a site file.** It could still be verified through a Google Analytics link, which we can't see from here. Jake would need to add the property and verify it (a DNS TXT record is easiest), then submit `https://prismku.com/sitemap.xml` and `https://prismku.com/daily/sitemap.xml`.
-- Bing Webmaster Tools can import from Search Console once that is verified.
+- **Verified (checked Dec 18, 2026 via GSC API):** `sc-domain:prismku.com` is verified (`siteOwner`).
+- **Sitemaps submitted Dec 17, 2026 (0 errors, 0 warnings):** `https://prismku.com/sitemap.xml` (13 URLs) and `https://prismku.com/daily/sitemap.xml` (49 URLs).
+- **Indexing (checked Dec 18, 2026):** all 11 main pages (`/`, `/how-to-play/`, `/rush/`, `/quick-draw/`, `/learn/`, `/make/`, `/x/`, `/jigsaw/`, `/blink/`, `/wrapped/`, `/printable/`) report `PASS | Submitted and indexed`.
+- **Search Analytics (Nov 18–Dec 18, 2026):** 0 clicks / 0 impressions so far — external links and directory listings are now the main growth bottleneck.
+- Bing Webmaster Tools can import from Search Console whenever Jake wants.
 
 ## SEO work done Dec 17, 2026 (release "Found in Search")
 Findings: every mode page was already in `sitemap.xml`, robots.txt was fine, and every page had a title, description, canonical and OG tags.
@@ -72,7 +72,7 @@ Prismku is Rainbow Sudoku, a daily logic puzzle that swaps Sudoku's numbers for 
 ## Launch sequence (upcoming Mon/Wed/Fri runs; drafts only until Jake says yes)
 | Run | Channel | Status |
 |---|---|---|
-| Fri Dec 18 | Directory submissions: finalize copy, give Jake the queue links; check Search Console status | planned |
+| Fri Dec 18 | Directory submissions: finalize copy, give Jake the queue links; check Search Console status | prepared (sent to Jake Dec 18) |
 | Mon Dec 21 | Show HN draft ("Show HN: Prismku – Rainbow Sudoku, a daily color logic puzzle") | planned |
 | Wed Dec 23 | r/WebGames post draft (follow their rules: web-playable, no signup) | planned |
 | Mon Dec 28 | r/puzzles post draft | planned |
@@ -81,3 +81,6 @@ Prismku is Rainbow Sudoku, a daily logic puzzle that swaps Sudoku's numbers for 
 | Ongoing | Puzzle/"-dle" directories from the queue; on-site growth (share hooks, indexing checks) | ongoing |
 
 Update this table as each step is drafted or done so later runs don't repeat work.
+
+## Run log
+- **2026-12-18 (Fri noon):** 0 open feedback tickets (ticket #14 fixed Dec 17); GitHub #5 (Vetted notice) still open. Live site healthy; crossed **500 completed games** (500 scores, 362 daily solves, 6 players, 12 Rush runs, 240 Quick Draw rounds, 1–2 DAU). Confirmed GSC `sc-domain:prismku.com` verified, both sitemaps clean, all 11 main pages indexed (0 impressions yet). Re-verified top 5 directory submission URLs and handed Jake the ready-to-paste directory submission kit. No game code changes, so no `/v/` snapshot needed.
