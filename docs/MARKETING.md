@@ -73,7 +73,7 @@ Prismku is Rainbow Sudoku, a daily logic puzzle that swaps Sudoku's numbers for 
 | Run | Channel | Status |
 |---|---|---|
 | Fri Dec 18 | Directory submissions: finalize copy, give Jake the queue links; check Search Console status | prepared (sent to Jake Dec 18) |
-| Mon Dec 21 | Show HN draft ("Show HN: Prismku – Rainbow Sudoku, a daily color logic puzzle") | planned |
+| Mon Dec 21 | Hacker News: Show HN draft + regular link-post fallback (see Hacker News section) | drafted (Dec 21) |
 | Wed Dec 23 | r/WebGames post draft (follow their rules: web-playable, no signup) | planned |
 | Mon Dec 28 | r/puzzles post draft | planned |
 | Wed Dec 30 | r/sudoku post draft (check self-promo rules first) | planned |
@@ -82,5 +82,33 @@ Prismku is Rainbow Sudoku, a daily logic puzzle that swaps Sudoku's numbers for 
 
 Update this table as each step is drafted or done so later runs don't repeat work.
 
+## Hacker News
+- **History:** On Nov 3, 2026 the scheduled Show HN from Jake's HN account **quasicodo** was rejected by HN, which was temporarily blocking Show HN posts from newer accounts. Nothing was posted. Jake was offered a regular link post (no "Show HN" prefix) as an alternative and didn't take it up.
+- **Checked Dec 21, 2026:** quasicodo still has **1 karma** and no visible submissions, so another Show HN from it will probably be blocked again. A regular link submission may still work but could be flagged or sink with no votes. Don't farm karma or ask for upvotes (HN treats that as manipulation).
+- **Best odds:** Jake posts from an older, established HN account if he has one. Otherwise try the regular link post from quasicodo on a weekday morning US time (about 6–9 AM MT), and stay around to answer comments.
+
+### Draft A: Show HN (use if Show HN is accepted)
+- **Submit URL:** https://news.ycombinator.com/submit
+- **Title:** Show HN: Prismku – Rainbow Sudoku, a daily color logic puzzle
+- **URL:** https://prismku.com/
+- **First comment (post right after submitting):**
+
+I built Prismku, a Sudoku where the numbers are replaced by colors. You fill the grid so no color repeats in any row, column or bold box. There's a new daily every day at midnight UTC, and everyone in the world gets the same four boards: Easy 4×4, Medium 5×5 (a pure Latin square, rows and columns only), Hard 6×6 and Expert 9×9.
+
+Every puzzle is generated to have exactly one solution that logic alone can reach, so there's no guessing. If you're stuck, Prism Academy walks through the two moves that solve every board.
+
+Since launch I've added variants: Prism Jigsaw (irregular puzzle-piece regions), Prism X (both diagonals must also hold every color), Prism Blink (the starting colors glow, then blink out, and you solve from memory), Rainbow Rush (clear as many boards as you can in 2 minutes) and Quick Draw (a millisecond reaction test). There's also Prism Studio, where you paint your own puzzle and the page checks live that it has exactly one solution.
+
+It's a Cloudflare Worker with a D1 (SQLite) database for scores and leaderboards. There's no sign-up, no ads and no tracking cookies, and a colorblind mode puts a symbol on every color. The source is public at https://github.com/Sitezip/prismku.
+
+I'd love feedback on difficulty balance, the variants, and anything that feels off on mobile.
+
+### Draft B: regular HN link post (fallback if Show HN is blocked)
+- **Submit URL:** https://news.ycombinator.com/submit
+- **Title:** Prismku: Rainbow Sudoku, a daily color logic puzzle
+- **URL:** https://prismku.com/
+- **Text (optional, if the form offers it):** Sudoku with colors instead of numbers. One shared daily, four boards from 4×4 to 9×9, free and no sign-up. I built it and would welcome feedback.
+
 ## Run log
 - **2026-12-18 (Fri noon):** 0 open feedback tickets (ticket #14 fixed Dec 17); GitHub #5 (Vetted notice) still open. Live site healthy; crossed **500 completed games** (500 scores, 362 daily solves, 6 players, 12 Rush runs, 240 Quick Draw rounds, 1–2 DAU). Confirmed GSC `sc-domain:prismku.com` verified, both sitemaps clean, all 11 main pages indexed (0 impressions yet). Re-verified top 5 directory submission URLs and handed Jake the ready-to-paste directory submission kit. No game code changes, so no `/v/` snapshot needed.
+- **2026-12-21 (Mon noon):** 0 new feedback tickets (all 13 done); GitHub #5 (Vetted notice) still open. Live site healthy (latest build 7ad036b succeeded). Stats: 526 completed games (388 daily solves), 276 plays, 6 players, 2–5 active players/day over the last week (Dec 19–20 had 3 score-submitters/day). Prepared the Hacker News launch: Show HN draft plus a regular link-post fallback, because the Nov 3 Show HN from quasicodo was rejected and the account still has 1 karma. Docs-only change, so no `/v/` snapshot.
