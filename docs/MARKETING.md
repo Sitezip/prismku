@@ -74,9 +74,9 @@ Prismku is Rainbow Sudoku, a daily logic puzzle that swaps Sudoku's numbers for 
 |---|---|---|
 | Fri Dec 18 | Directory submissions: finalize copy, give Jake the queue links; check Search Console status | prepared (sent to Jake Dec 18) |
 | Mon Dec 21 | Hacker News: Show HN draft + regular link-post fallback (see Hacker News section) | drafted (Dec 21) |
-| Wed Dec 23 | r/WebGames post draft (follow their rules: web-playable, no signup) | planned |
-| Mon Dec 28 | r/puzzles post draft | planned |
-| Wed Dec 30 | r/sudoku post draft (check self-promo rules first) | planned |
+| Wed Dec 23 | r/WebGames — **skipped** (Rule P5 explicitly bans AI-generated games/code/posts); pivoted to **r/SideProject** post draft | drafted (Dec 23) |
+| Mon Dec 28 | r/puzzles post draft (check Promo Weekly flair/rules first) | planned |
+| Wed Dec 30 | r/sudoku self-promo megathread comment (new rule bans standalone app/site announcement posts) | planned |
 | Jan 2027 | Product Hunt launch draft (needs Jake's PH account) | planned |
 | Ongoing | Puzzle/"-dle" directories from the queue; on-site growth (share hooks, indexing checks) | ongoing |
 
@@ -109,6 +109,35 @@ I'd love feedback on difficulty balance, the variants, and anything that feels o
 - **URL:** https://prismku.com/
 - **Text (optional, if the form offers it):** Sudoku with colors instead of numbers. One shared daily, four boards from 4×4 to 9×9, free and no sign-up. I built it and would welcome feedback.
 
+## Reddit
+- **r/WebGames — skipped (checked Dec 23, 2026):** Rule P5 ("No AI-generated games or AI-training games") explicitly forbids games prompted into existence or built with AI-generated code/posts. Do not submit Prismku there.
+- **r/InternetIsBeautiful — skipped (checked Dec 23, 2026):** Rule 3 explicitly bans webgames, quizzes, and puzzles.
+- **r/SideProject (920K members) — drafted Dec 23, 2026:** Welcomes side-project launches, tech stack details, and feedback requests with no karma/account-age minimum. Best posted as a maker asking for honest feedback (not ad copy) and replying to comments.
+
+### Draft: r/SideProject
+- **Submit URL:** https://www.reddit.com/r/SideProject/submit?type=TEXT
+- **Title:** I built Prismku, a free daily Rainbow Sudoku (colors instead of numbers) on Cloudflare Workers + D1
+- **Body:**
+
+I've been building **Prismku** (https://prismku.com/), a free browser logic puzzle that swaps Sudoku's numbers for colors. Every row, column, and bold box has to hold each color once.
+
+A new daily drops at midnight UTC with four shared boards — Easy 4×4, Medium 5×5 (a pure Latin square), Hard 6×6, and Expert 9×9. Every board is generated to have a single logic-only solution (no guessing), and there's a short interactive guide (Prism Academy) that teaches the two moves needed to solve any board.
+
+Over the past month I also added a few twists:
+- **Prism Jigsaw** (irregular puzzle-piece regions)
+- **Prism X** (both diagonals count too)
+- **Prism Blink** (starting colors flash, then hide so you solve from memory)
+- **Rainbow Rush** (2-minute time attack) and **Quick Draw** (millisecond color reaction test)
+- **Prism Studio** (paint your own puzzle with live single-solution checking) + printable worksheets
+
+**Stack:** Plain JS/CSS/HTML served from a Cloudflare Worker with D1 (SQLite) for scores, daily streaks, and leaderboards — all running on the free tier. No sign-up, no ads, no tracking cookies, and a colorblind mode that puts a distinct symbol on every color. Source is open on GitHub (https://github.com/Sitezip/prismku).
+
+We just passed 530 completed games (400 daily solves) from a tiny group of early players, and I'd love honest feedback from folks here:
+1. Does the first-time onboarding make sense without reading a manual?
+2. How does the difficulty jump from 6×6 to 9×9 feel on mobile?
+3. Which mode hooked you fastest (or felt unnecessary)?
+
 ## Run log
 - **2026-12-18 (Fri noon):** 0 open feedback tickets (ticket #14 fixed Dec 17); GitHub #5 (Vetted notice) still open. Live site healthy; crossed **500 completed games** (500 scores, 362 daily solves, 6 players, 12 Rush runs, 240 Quick Draw rounds, 1–2 DAU). Confirmed GSC `sc-domain:prismku.com` verified, both sitemaps clean, all 11 main pages indexed (0 impressions yet). Re-verified top 5 directory submission URLs and handed Jake the ready-to-paste directory submission kit. No game code changes, so no `/v/` snapshot needed.
 - **2026-12-21 (Mon noon):** 0 new feedback tickets (all 13 done); GitHub #5 (Vetted notice) still open. Live site healthy (latest build 7ad036b succeeded). Stats: 526 completed games (388 daily solves), 276 plays, 6 players, 2–5 active players/day over the last week (Dec 19–20 had 3 score-submitters/day). Prepared the Hacker News launch: Show HN draft plus a regular link-post fallback, because the Nov 3 Show HN from quasicodo was rejected and the account still has 1 karma. Docs-only change, so no `/v/` snapshot.
+- **2026-12-23 (Wed noon):** 0 new feedback tickets (all 13 done); GitHub #5 (Vetted notice) still open. Live site healthy (Daily #54, latest deploy 2026-12-21 succeeded). Stats: **538 completed games** (+12 since Dec 21; **400 daily solves** milestone), 244 Quick Draw rounds, 6 players, 1–3 DAU over the past 10 days. Checked r/WebGames rules and skipped it due to Rule P5 (bans AI-generated games/code/posts); also ruled out r/InternetIsBeautiful (Rule 3 bans webgames/puzzles). Pivoted to **r/SideProject** (920K members) and drafted a ready-to-post launch + feedback thread. Docs-only change, so no `/v/` snapshot.
