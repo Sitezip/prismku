@@ -2,6 +2,11 @@
 
 Every release is frozen and playable at `/v/<date>/` (see `/versions/`).
 
+## 2026-12-25 — "Click Magnet"
+- 🔎 Search snippet CTR tune-up backed by our first Google Search Console data (104 impressions, 2 clicks; ranking #5.8 for `rainbow sudoku` and #8.3 for `rainbow sudoku game`): `/` now leads with `Rainbow Sudoku — Play Free Daily Color Sudoku | Prismku` and an untruncated 153-char meta description so searchers immediately see it is free to play online with no sign-up.
+- 📣 Marketing log (`docs/MARKETING.md`): checked `r/puzzles` rules (self-promo belongs in the stickied "Promote your project in this thread" post) and drafted a ready-to-paste comment for Jake.
+- No new player feedback tickets; GitHub issue #5 (third-party Vetted listing notice) remains open for Jake.
+
 ## 2026-12-17 — "Found in Search"
 - 🔎 SEO tune-up for the marketing push (only `/` and `/how-to-play/` were showing in Google so far). Every mode page was already in the sitemap and linked from the home page, so this release cleans up the signals crawlers use.
 - `sitemap.xml` now gives every page a real `<lastmod>` date and a priority. The 28 frozen snapshots `/v/<day>/` were removed from it because they declare `canonical https://prismku.com/`, and sitemaps should list only canonical URLs. They are still linked from `/versions/`.

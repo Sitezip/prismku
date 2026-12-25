@@ -23,7 +23,7 @@ Prepare ready-to-paste copy and links; Jake submits or approves. Stay on the Clo
 - **Verified (checked Dec 18, 2026 via GSC API):** `sc-domain:prismku.com` is verified (`siteOwner`).
 - **Sitemaps submitted Dec 17, 2026 (0 errors, 0 warnings):** `https://prismku.com/sitemap.xml` (13 URLs) and `https://prismku.com/daily/sitemap.xml` (49 URLs).
 - **Indexing (checked Dec 18, 2026):** all 11 main pages (`/`, `/how-to-play/`, `/rush/`, `/quick-draw/`, `/learn/`, `/make/`, `/x/`, `/jigsaw/`, `/blink/`, `/wrapped/`, `/printable/`) report `PASS | Submitted and indexed`.
-- **Search Analytics (Nov 18–Dec 18, 2026):** 0 clicks / 0 impressions so far — external links and directory listings are now the main growth bottleneck.
+- **Search Analytics (Nov 27–Dec 25, 2026):** First organic Google Search impressions and clicks! **104 total impressions, 2 clicks** — ranking **#5.8** for `rainbow sudoku` (63 impr, 2 clicks, 3.2% CTR) and **#8.3** for `rainbow sudoku game` (28 impr, 0 clicks). Updated `/` title & meta description on Dec 25 to lift SERP CTR.
 - Bing Webmaster Tools can import from Search Console whenever Jake wants.
 
 ## SEO work done Dec 17, 2026 (release "Found in Search")
@@ -75,7 +75,7 @@ Prismku is Rainbow Sudoku, a daily logic puzzle that swaps Sudoku's numbers for 
 | Fri Dec 18 | Directory submissions: finalize copy, give Jake the queue links; check Search Console status | prepared (sent to Jake Dec 18) |
 | Mon Dec 21 | Hacker News: Show HN draft + regular link-post fallback (see Hacker News section) | drafted (Dec 21) |
 | Wed Dec 23 | r/WebGames — **skipped** (Rule P5 explicitly bans AI-generated games/code/posts); pivoted to **r/SideProject** post draft | drafted (Dec 23) |
-| Mon Dec 28 | r/puzzles post draft (check Promo Weekly flair/rules first) | planned |
+| Fri Dec 25 | On-site SEO CTR tune-up (`/` title & meta description from first GSC data) + **r/puzzles** stickied self-promo comment draft | shipped + drafted (Dec 25) |
 | Wed Dec 30 | r/sudoku self-promo megathread comment (new rule bans standalone app/site announcement posts) | planned |
 | Jan 2027 | Product Hunt launch draft (needs Jake's PH account) | planned |
 | Ongoing | Puzzle/"-dle" directories from the queue; on-site growth (share hooks, indexing checks) | ongoing |
@@ -137,7 +137,26 @@ We just passed 530 completed games (400 daily solves) from a tiny group of early
 2. How does the difficulty jump from 6×6 to 9×9 feel on mobile?
 3. Which mode hooked you fastest (or felt unnecessary)?
 
+
+### Draft: r/puzzles (stickied self-promo thread)
+- **Rule check (Dec 25, 2026):** r/puzzles Rule 1 ("No spam") requires links to apps/games to go in the stickied self-promo thread rather than standalone posts.
+- **Submit URL:** https://www.reddit.com/r/puzzles/comments/1ypspdu/promote_your_project_in_this_thread/
+- **Comment (ready to paste):**
+
+**Prismku — Rainbow Sudoku** (https://prismku.com/)
+
+A free daily color logic puzzle: Sudoku with colors instead of numbers, playable in the browser with no account, no ads, and no tracking cookies.
+
+Every day at midnight UTC there are four shared boards — Easy 4×4, Medium 5×5 (Latin square), Hard 6×6, and Expert 9×9 — all verified to have a single logic-only solution (no guessing). If you want more twists, there's also:
+- **Prism Jigsaw** (irregular puzzle-piece regions, 5×5 to 9×9)
+- **Prism X** (both long diagonals count too)
+- **Prism Blink** (starting colors flash, then hide so you solve from memory)
+- **Rainbow Rush** (2-minute time attack) & **Prism Studio** (paint your own puzzle with live unique-solution checking)
+
+Includes a colorblind symbol mode, pencil notes, and printable worksheets. Would love any feedback from puzzle folks here!
+
 ## Run log
 - **2026-12-18 (Fri noon):** 0 open feedback tickets (ticket #14 fixed Dec 17); GitHub #5 (Vetted notice) still open. Live site healthy; crossed **500 completed games** (500 scores, 362 daily solves, 6 players, 12 Rush runs, 240 Quick Draw rounds, 1–2 DAU). Confirmed GSC `sc-domain:prismku.com` verified, both sitemaps clean, all 11 main pages indexed (0 impressions yet). Re-verified top 5 directory submission URLs and handed Jake the ready-to-paste directory submission kit. No game code changes, so no `/v/` snapshot needed.
 - **2026-12-21 (Mon noon):** 0 new feedback tickets (all 13 done); GitHub #5 (Vetted notice) still open. Live site healthy (latest build 7ad036b succeeded). Stats: 526 completed games (388 daily solves), 276 plays, 6 players, 2–5 active players/day over the last week (Dec 19–20 had 3 score-submitters/day). Prepared the Hacker News launch: Show HN draft plus a regular link-post fallback, because the Nov 3 Show HN from quasicodo was rejected and the account still has 1 karma. Docs-only change, so no `/v/` snapshot.
 - **2026-12-23 (Wed noon):** 0 new feedback tickets (all 13 done); GitHub #5 (Vetted notice) still open. Live site healthy (Daily #54, latest deploy 2026-12-21 succeeded). Stats: **538 completed games** (+12 since Dec 21; **400 daily solves** milestone), 244 Quick Draw rounds, 6 players, 1–3 DAU over the past 10 days. Checked r/WebGames rules and skipped it due to Rule P5 (bans AI-generated games/code/posts); also ruled out r/InternetIsBeautiful (Rule 3 bans webgames/puzzles). Pivoted to **r/SideProject** (920K members) and drafted a ready-to-post launch + feedback thread. Docs-only change, so no `/v/` snapshot.
+- **2026-12-25 (Fri noon):** 0 new feedback tickets (all 14 done); GitHub #5 (Vetted notice) still open. Live site healthy (Daily #56, latest deploy 2026-12-23 succeeded). Stats: **555 completed games** (+17 since Dec 23; **417 daily solves**), 244 Quick Draw rounds, 6 players, 1–3 DAU (2 active players today on Christmas Day, 8 games completed, new Hard record 4,780 pts by `e33`). **First GSC search data:** 104 impressions, 2 clicks (`rainbow sudoku` pos 5.8, `rainbow sudoku game` pos 8.3). Shipped release `2026-12-25` ("Click Magnet") updating `/` `<title>`, meta description, and OG/Twitter titles to lift SERP CTR, frozen to `/v/2026-12-25/`. Also verified r/puzzles Rule 1 and drafted a ready-to-paste comment for the stickied "Promote your project in this thread" post.

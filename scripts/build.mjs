@@ -30,7 +30,7 @@ ${meta.map((m, i) => `<div class="card"><h2><a href="/v/${m.day}/">${esc(m.day)}
 // Frozen snapshots /v/<day>/ are left out on purpose: they declare canonical https://prismku.com/, and listing
 // non-canonical URLs makes Search Console flag the sitemap. They stay linked from /versions/.
 const SITEMAP = [
-  ['/', 'daily', '1.0', '2026-12-17'],
+  ['/', 'daily', '1.0', '2026-12-25'],
   ['/how-to-play/', 'weekly', '0.8', '2026-12-16'],
   ['/printable/', 'weekly', '0.8', '2026-11-23'],
   ['/learn/', 'monthly', '0.8', '2026-12-09'],
