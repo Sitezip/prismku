@@ -1,0 +1,222 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Sudoku Online — Play Free Colour &amp; Rainbow Sudoku | Prismku</title>
+<meta name="description" content="Play free Color Sudoku (Colour Sudoku) online with no sign-up or ads. Try a 10-second 4×4 color puzzle right here, then solve today's daily Rainbow Sudoku.">
+<link rel="canonical" href="https://prismku.com/color-sudoku/"><link rel="icon" href="/img/favicon.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Prismku">
+<meta property="og:title" content="Color Sudoku Online — Play Free Colour &amp; Rainbow Sudoku | Prismku">
+<meta property="og:description" content="Sudoku with colors instead of numbers. Try a quick 4×4 Color Sudoku right on this page, then play today's free daily Rainbow Sudoku.">
+<meta property="og:image" content="https://prismku.com/img/og.png"><meta property="og:url" content="https://prismku.com/color-sudoku/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Color Sudoku Online — Play Free Colour &amp; Rainbow Sudoku">
+<meta name="twitter:description" content="Try a 10-second 4×4 Color Sudoku right here, then play today's free daily Rainbow Sudoku at Prismku.">
+<meta name="twitter:image" content="https://prismku.com/img/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Prismku — Color Sudoku & Rainbow Sudoku","url":"https://prismku.com/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free daily Color Sudoku (Colour Sudoku / Rainbow Sudoku) online in 4×4, 5×5, 6×6 and 9×9 sizes with colorblind symbols and six puzzle variants."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Color Sudoku?","acceptedAnswer":{"@type":"Answer","text":"Color Sudoku (also spelled Colour Sudoku or called Rainbow Sudoku) is classic Sudoku played with distinct colors instead of digits 1 to 9. Every row, column and bold box must contain each color exactly once."}},
+{"@type":"Question","name":"Can I play Color Sudoku online for free without an app?","acceptedAnswer":{"@type":"Answer","text":"Yes. Prismku runs right in your browser on phone, tablet or desktop with no download, no sign-up, no ads and no tracking cookies, and works offline once loaded."}},
+{"@type":"Question","name":"What board sizes does Prismku offer?","acceptedAnswer":{"@type":"Answer","text":"Every day at midnight UTC Prismku publishes four fresh Color Sudoku boards: Easy 4×4 (2×2 boxes), Medium 5×5 (rows and columns only), Hard 6×6 (2×3 boxes) and Expert 9×9 (3×3 boxes), plus unlimited Free Play."}},
+{"@type":"Question","name":"Is Color Sudoku accessible if I am colorblind?","acceptedAnswer":{"@type":"Answer","text":"Yes. Colorblind mode puts a crisp, distinct symbol on every color tile so you can solve by shape as well as color."}},
+{"@type":"Question","name":"Are there Color Sudoku variants beyond the classic grid?","acceptedAnswer":{"@type":"Answer","text":"Yes. Prismku includes Prism X (diagonal color rules), Prism Jigsaw (irregular puzzle-piece regions), Prism Blink (memory mode), Rainbow Rush (2-minute speed run), Quick Draw (reaction test), Prism Studio (puzzle maker) and printable sheets."}}
+]}
+]}
+</script>
+<style>
+body{margin:0;background:#120b2e;color:#f6f1ff;font:17px/1.6 system-ui,sans-serif}
+main{max-width:740px;margin:0 auto;padding:24px 18px 48px}
+a{color:#ffd60a}
+h1{background:linear-gradient(90deg,#ff3b47,#ff8c1a,#ffd60a,#2ecc71,#2f7bff,#9b5cff);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.18;margin-bottom:10px}
+h2{margin-top:34px}
+.lead{font-size:19px;color:#e7dfff;margin-top:0}
+.cta{display:inline-block;margin:8px 8px 8px 0;padding:12px 22px;border-radius:999px;background:linear-gradient(90deg,#ff3b47,#9b5cff);color:#fff;font-weight:700;text-decoration:none}
+.cta.alt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.demo-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:18px 20px;margin:20px 0 26px}
+.demo-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.demo-top h2{margin:0;font-size:20px}
+.demo-btns{display:flex;gap:8px;flex-wrap:wrap}
+.pill-btn{background:rgba(255,255,255,.1);color:#f6f1ff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font:13px/1.3 system-ui,sans-serif;cursor:pointer}
+.pill-btn[aria-pressed="true"]{background:#ffd60a;color:#120b2e;border-color:#ffd60a;font-weight:700}
+.demo-wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.mini-grid{display:grid;grid-template-columns:repeat(4,54px);gap:6px;padding:10px;background:#1d1446;border-radius:14px;width:max-content;position:relative}
+.cell{width:54px;height:54px;border-radius:11px;border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:rgba(18,11,46,.85);background:rgba(255,255,255,.08);cursor:pointer;transition:transform .1s,border-color .15s;padding:0}
+.cell.given{cursor:default;opacity:.95}
+.cell.empty{border:2px dashed rgba(255,255,255,.32);color:#f6f1ff}
+.cell.sel{border:2px solid #fff;box-shadow:0 0 0 3px rgba(255,214,10,.55);transform:scale(1.04)}
+.cell.clash{box-shadow:0 0 0 3px #ff3b47}
+.cell:nth-child(4n+2){margin-right:4px}
+.cell:nth-child(n+5):nth-child(-n+8){margin-bottom:4px}
+.c0{background:#ff3b47!important;color:#fff!important}
+.c1{background:#ffd60a!important;color:#120b2e!important}
+.c2{background:#2ecc71!important;color:#082615!important}
+.c3{background:#2f7bff!important;color:#fff!important}
+.demo-side{flex:1;min-width:220px}
+.palette{display:flex;gap:10px;margin:10px 0 12px;flex-wrap:wrap}
+.swatch{width:46px;height:46px;border-radius:12px;border:2px solid rgba(255,255,255,.3);cursor:pointer;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.swatch:focus-visible,.cell:focus-visible{outline:2px solid #ffd60a;outline-offset:2px}
+.demo-msg{min-height:28px;font-size:15px;color:#d9cef8;margin:6px 0 12px}
+.demo-msg.win{color:#2ecc71;font-weight:700}
+.demo-msg.err{color:#ff8a93}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:14px;color:#d6cdf2}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+td,th{border-bottom:1px solid rgba(255,255,255,.15);padding:8px 10px;text-align:left;font-size:15px}
+</style></head>
+<body><main>
+<p><a href="/">← Play Prismku</a></p>
+<h1>Color Sudoku Online</h1>
+<p class="lead">Play free <b>Color Sudoku</b> (also known as <b>Colour Sudoku</b> or <b>Rainbow Sudoku</b>) right in your browser. Every row, column and outlined box holds each color once — pure visual logic, zero math, no sign-up and no ads.</p>
+
+<section class="demo-card" aria-label="Interactive 4 by 4 Color Sudoku preview">
+  <div class="demo-top">
+    <h2>Try a 10-second 4×4 Color Sudoku</h2>
+    <div class="demo-btns">
+      <button type="button" class="pill-btn" id="cb-btn" aria-pressed="false">Colorblind symbols</button>
+      <button type="button" class="pill-btn" id="reset-btn">Reset</button>
+    </div>
+  </div>
+  <div class="demo-wrap">
+    <div class="mini-grid" id="mini-grid" role="grid" aria-label="4 by 4 Color Sudoku mini board"></div>
+    <div class="demo-side">
+      <p style="margin:0 0 6px;font-size:15px">Tap a dashed square, then pick the missing color (Red, Yellow, Green or Blue):</p>
+      <div class="palette" id="palette" role="group" aria-label="Color palette"></div>
+      <div class="demo-msg" id="demo-msg" aria-live="polite">4 empty squares left. Every row, column and 2×2 box needs all 4 colors.</div>
+      <a class="cta" id="play-cta" href="/">Play Today's Daily Rainbow Sudoku →</a>
+    </div>
+  </div>
+</section>
+
+<h2>Why play Color Sudoku instead of number Sudoku?</h2>
+<p>Classic Sudoku never uses arithmetic — the digits 1 through 9 are only labels. Swapping numbers for a bright rainbow palette turns the same pure-logic puzzle into a visual pattern game. Your eyes spot missing colors across a row or 3×3 box in a glance, making Color Sudoku welcoming for kids, visual thinkers and lifelong Sudoku players looking for a fresh daily ritual.</p>
+
+<h2>Four daily Color Sudoku sizes</h2>
+<p>Everyone in the world gets the same four daily puzzles at midnight UTC, plus unlimited Free Play boards. Every puzzle is generated to have <b>one unique solution</b> reachable by logic alone — no guessing required.</p>
+<table>
+  <tr><th>Difficulty</th><th>Board</th><th>Regions</th><th>Typical solve</th></tr>
+  <tr><td><b>Easy</b></td><td>4×4 (4 colors)</td><td>2×2 boxes</td><td>20–30 sec</td></tr>
+  <tr><td><b>Medium</b></td><td>5×5 (5 colors)</td><td>Rows &amp; columns (Latin square)</td><td>45–75 sec</td></tr>
+  <tr><td><b>Hard</b></td><td>6×6 (6 colors)</td><td>2×3 boxes</td><td>1–2 min</td></tr>
+  <tr><td><b>Expert</b></td><td>9×9 (9 colors)</td><td>3×3 classic boxes</td><td>4–9 min</td></tr>
+</table>
+<p><a class="cta" href="/">Play Today's Daily</a> <a class="cta alt" href="/how-to-play/">Full rules &amp; strategy</a></p>
+
+<h2>Six ways to play Colour Sudoku on Prismku</h2>
+<div class="cards">
+  <div class="card"><h3><a href="/x/">Prism X</a></h3><p>Diagonal Color Sudoku: both main diagonals must also contain every color once.</p></div>
+  <div class="card"><h3><a href="/jigsaw/">Prism Jigsaw</a></h3><p>Irregular puzzle-piece regions replace rectangular boxes on 5×5 to 9×9 boards.</p></div>
+  <div class="card"><h3><a href="/blink/">Prism Blink</a></h3><p>The starting colors glow, then blink out — solve the grid from memory.</p></div>
+  <div class="card"><h3><a href="/rush/">Rainbow Rush</a></h3><p>A 2-minute Color Sudoku speed run: clear as many boards as you can before the clock hits zero.</p></div>
+  <div class="card"><h3><a href="/learn/">Prism Academy</a></h3><p>Interactive 2-minute lessons on the two logic moves that solve every board.</p></div>
+  <div class="card"><h3><a href="/printable/">Printable Color Sudoku</a></h3><p>Print clean 4×4, 5×5, 6×6 or 9×9 sheets with optional colorblind symbols for classrooms or travel.</p></div>
+</div>
+
+<h2>Built for fast, accessible play</h2>
+<ul>
+  <li><b>Colorblind mode:</b> Toggle distinct symbols onto every color tile at any time.</li>
+  <li><b>No sign-up, no ads, no tracking cookies:</b> Open the page and play immediately; add an optional nickname if you want to join the daily, weekly and all-time leaderboards.</li>
+  <li><b>Works offline:</b> Once loaded, Prismku plays smoothly on planes, trains and spotty mobile connections.</li>
+  <li><b>Make &amp; share puzzles:</b> Paint your own Color Sudoku in <a href="/make/">Prism Studio</a> with live unique-solution checking.</li>
+</ul>
+
+<p><a class="cta" href="/">Start playing Prismku</a></p>
+
+<script>
+(() => {
+  const SOL = [0,1,2,3, 2,3,0,1, 1,0,3,2, 3,2,1,0];
+  const BLANKS = new Set([2, 5, 8, 15]);
+  const NAMES = ['Red', 'Yellow', 'Green', 'Blue'];
+  const SYMS = ['●', '▲', '■', '★'];
+  let board = SOL.map((v, i) => BLANKS.has(i) ? -1 : v);
+  let sel = 2;
+  let cb = false;
+
+  const gridEl = document.getElementById('mini-grid');
+  const palEl = document.getElementById('palette');
+  const msgEl = document.getElementById('demo-msg');
+  const cbBtn = document.getElementById('cb-btn');
+  const resetBtn = document.getElementById('reset-btn');
+  const ctaEl = document.getElementById('play-cta');
+
+  function hasClash(idx, color) {
+    const r = Math.floor(idx / 4), c = idx % 4;
+    const br = Math.floor(r / 2) * 2, bc = Math.floor(c / 2) * 2;
+    for (let i = 0; i < 16; i++) {
+      if (i === idx || board[i] !== color) continue;
+      const rr = Math.floor(i / 4), cc = i % 4;
+      if (rr === r || cc === c || (Math.floor(rr / 2) * 2 === br && Math.floor(cc / 2) * 2 === bc)) return true;
+    }
+    return false;
+  }
+
+  function render(customMsg, kind) {
+    gridEl.innerHTML = '';
+    for (let i = 0; i < 16; i++) {
+      const v = board[i];
+      const given = !BLANKS.has(i);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cell' + (given ? ' given' : ' empty') + (v >= 0 ? ' c' + v : '') + (sel === i ? ' sel' : '') + (v >= 0 && hasClash(i, v) ? ' clash' : '');
+      btn.setAttribute('aria-label', 'Row ' + (Math.floor(i / 4) + 1) + ' column ' + ((i % 4) + 1) + ': ' + (v >= 0 ? NAMES[v] : 'empty'));
+      if (v >= 0 && cb) btn.textContent = SYMS[v];
+      else if (v < 0) btn.textContent = '?';
+      if (!given) btn.addEventListener('click', () => { sel = i; render(); });
+      gridEl.appendChild(btn);
+    }
+
+    palEl.innerHTML = '';
+    for (let c = 0; c < 4; c++) {
+      const sw = document.createElement('button');
+      sw.type = 'button';
+      sw.className = 'swatch c' + c;
+      sw.setAttribute('aria-label', 'Place ' + NAMES[c]);
+      sw.textContent = cb ? SYMS[c] : NAMES[c][0];
+      sw.addEventListener('click', () => place(c));
+      palEl.appendChild(sw);
+    }
+
+    const solved = board.every((v, i) => v === SOL[i]);
+    if (solved) {
+      msgEl.className = 'demo-msg win';
+      msgEl.textContent = 'Solved! You just finished a Color Sudoku — ready for today\'s full Daily?';
+      ctaEl.textContent = 'Play Today\'s Full Daily Rainbow Sudoku →';
+    } else if (customMsg) {
+      msgEl.className = 'demo-msg' + (kind ? ' ' + kind : '');
+      msgEl.textContent = customMsg;
+    } else {
+      const left = board.filter(v => v < 0).length;
+      msgEl.className = 'demo-msg';
+      msgEl.textContent = left > 0
+        ? left + ' empty square' + (left === 1 ? '' : 's') + ' left. Every row, column and 2×2 box needs all 4 colors.'
+        : 'Almost! One or more colors clash — tap a highlighted square to swap it.';
+    }
+  }
+
+  function place(color) {
+    if (sel < 0 || !BLANKS.has(sel)) return;
+    board[sel] = color;
+    const clash = hasClash(sel, color);
+    if (!clash) {
+      const next = [...BLANKS].find(i => board[i] < 0);
+      if (next !== undefined) sel = next;
+    }
+    render(clash ? NAMES[color] + ' is already in that row, column or 2×2 box — try another color.' : null, clash ? 'err' : '');
+  }
+
+  cbBtn.addEventListener('click', () => {
+    cb = !cb;
+    cbBtn.setAttribute('aria-pressed', String(cb));
+    render();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    board = SOL.map((v, i) => BLANKS.has(i) ? -1 : v);
+    sel = 2;
+    render();
+  });
+
+  render();
+})();
+</script>
+</main><!--SITE-FOOTER--></body></html>

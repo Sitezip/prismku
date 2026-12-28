@@ -2,6 +2,11 @@
 
 Every release is frozen and playable at `/v/<date>/` (see `/versions/`).
 
+## 2026-12-28 — "Color Playground"
+- 🎨 New SEO landing page at `/color-sudoku/` targeting **Color Sudoku**, **Colour Sudoku**, and **Rainbow Sudoku online** queries (guided by GSC data showing 541 impressions / 9 clicks concentrated on `rainbow sudoku`, with `/how-to-play/` driving 78% of clicks). Includes a zero-dependency interactive 4×4 Color Sudoku mini-puzzle right above the fold with colorblind symbols toggle, FAQPage + WebApplication structured data, sitemap entry, and shared footer links.
+- 📣 Marketing log (`docs/MARKETING.md`): verified `r/sudoku` Rule 2 bans app/website announcement & user-acquisition posts (skipped), and prepared a complete ready-to-paste **Product Hunt** launch kit.
+- No new player feedback tickets (all 13 rows through #14 done); GitHub issue #5 (Vetted listing notice) remains open for Jake.
+
 ## 2026-12-25 — "Click Magnet"
 - 🔎 Search snippet CTR tune-up backed by our first Google Search Console data (104 impressions, 2 clicks; ranking #5.8 for `rainbow sudoku` and #8.3 for `rainbow sudoku game`): `/` now leads with `Rainbow Sudoku — Play Free Daily Color Sudoku | Prismku` and an untruncated 153-char meta description so searchers immediately see it is free to play online with no sign-up.
 - 📣 Marketing log (`docs/MARKETING.md`): checked `r/puzzles` rules (self-promo belongs in the stickied "Promote your project in this thread" post) and drafted a ready-to-paste comment for Jake.

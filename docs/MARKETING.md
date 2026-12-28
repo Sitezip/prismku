@@ -76,8 +76,7 @@ Prismku is Rainbow Sudoku, a daily logic puzzle that swaps Sudoku's numbers for 
 | Mon Dec 21 | Hacker News: Show HN draft + regular link-post fallback (see Hacker News section) | drafted (Dec 21) |
 | Wed Dec 23 | r/WebGames — **skipped** (Rule P5 explicitly bans AI-generated games/code/posts); pivoted to **r/SideProject** post draft | drafted (Dec 23) |
 | Fri Dec 25 | On-site SEO CTR tune-up (`/` title & meta description from first GSC data) + **r/puzzles** stickied self-promo comment draft | shipped + drafted (Dec 25) |
-| Wed Dec 30 | r/sudoku self-promo megathread comment (new rule bans standalone app/site announcement posts) | planned |
-| Jan 2027 | Product Hunt launch draft (needs Jake's PH account) | planned |
+| Mon Dec 28 | r/sudoku — **skipped** (Rule 2 mod update explicitly bans app/site announcement & user-acquisition posts); drafted **Product Hunt** launch kit + shipped `/color-sudoku/` interactive SEO landing page | shipped + drafted (Dec 28) |
 | Ongoing | Puzzle/"-dle" directories from the queue; on-site growth (share hooks, indexing checks) | ongoing |
 
 Update this table as each step is drafted or done so later runs don't repeat work.
@@ -155,8 +154,38 @@ Every day at midnight UTC there are four shared boards — Easy 4×4, Medium 5×
 
 Includes a colorblind symbol mode, pencil notes, and printable worksheets. Would love any feedback from puzzle folks here!
 
+## Product Hunt
+- **Submit URL:** https://www.producthunt.com/posts/new (sign in with a personal Product Hunt account; no hunter needed)
+- **Best timing:** Schedule for 12:01 AM PT on a Tuesday, Wednesday, or Thursday, and stick around for the first few hours to reply to comments.
+- **Name:** Prismku
+- **Link:** https://prismku.com/
+- **Tagline (57/60 chars):** Daily Rainbow Sudoku — pure-logic color puzzles, zero ads
+- **Description (256/260 chars):** Prismku is Sudoku with colors instead of numbers. Play four fresh daily Color Sudoku boards (4×4, 5×5, 6×6, 9×9) plus six variants — Jigsaw, X, Blink memory mode, 2-minute Rainbow Rush, Quick Draw, and Prism Studio — free in your browser with no sign-up.
+- **Topics (3):** Games, Puzzle Games, Productivity (or Free / Open Source)
+- **Pricing:** Free
+- **Assets:**
+  - Thumbnail / Icon (512×512): https://prismku.com/img/icon-512.png
+  - Gallery image 1 (1200×630): https://prismku.com/img/og.png
+  - Gallery image 2 (Prism Jigsaw): https://prismku.com/img/og-jigsaw.png
+  - Gallery image 3 (Prism X): https://prismku.com/img/og-x.png
+  - Gallery image 4 (Prism Blink): https://prismku.com/img/og-blink.png
+  - Gallery image 5 (Prism Studio): https://prismku.com/img/og-make.png
+- **First maker comment (post right after launching):**
+
+Hey Product Hunt! I built Prismku because Sudoku never actually uses math — the digits 1–9 are just labels, and swapping them for colors turns the puzzle into a fast, visual pattern game.
+
+Every day at midnight UTC, everyone gets the same four daily boards: Easy 4×4, Medium 5×5 (a pure Latin square), Hard 6×6, and Expert 9×9. Every board is generated to have a single unique solution reachable by logic alone — no guessing.
+
+A few things I've added since launch:
+- **Six variants:** Prism Jigsaw (irregular regions), Prism X (diagonals), Prism Blink (solve from memory after the clues blink out), Rainbow Rush (2-minute speed run), Quick Draw (reaction test), and Prism Studio (paint and share your own puzzle with live unique-solution checking).
+- **Accessible & lightweight:** Colorblind mode adds a distinct symbol to every color tile. No sign-up, no ads, no tracking cookies, and it works offline once loaded.
+- **Open source:** Built on Cloudflare Workers + D1; code is at https://github.com/Sitezip/prismku.
+
+You can try a 10-second 4×4 mini-board right on https://prismku.com/color-sudoku/ or jump straight into today's daily at https://prismku.com/. Would love your feedback on the difficulty curve and which variant you enjoy most!
+
 ## Run log
 - **2026-12-18 (Fri noon):** 0 open feedback tickets (ticket #14 fixed Dec 17); GitHub #5 (Vetted notice) still open. Live site healthy; crossed **500 completed games** (500 scores, 362 daily solves, 6 players, 12 Rush runs, 240 Quick Draw rounds, 1–2 DAU). Confirmed GSC `sc-domain:prismku.com` verified, both sitemaps clean, all 11 main pages indexed (0 impressions yet). Re-verified top 5 directory submission URLs and handed Jake the ready-to-paste directory submission kit. No game code changes, so no `/v/` snapshot needed.
 - **2026-12-21 (Mon noon):** 0 new feedback tickets (all 13 done); GitHub #5 (Vetted notice) still open. Live site healthy (latest build 7ad036b succeeded). Stats: 526 completed games (388 daily solves), 276 plays, 6 players, 2–5 active players/day over the last week (Dec 19–20 had 3 score-submitters/day). Prepared the Hacker News launch: Show HN draft plus a regular link-post fallback, because the Nov 3 Show HN from quasicodo was rejected and the account still has 1 karma. Docs-only change, so no `/v/` snapshot.
 - **2026-12-23 (Wed noon):** 0 new feedback tickets (all 13 done); GitHub #5 (Vetted notice) still open. Live site healthy (Daily #54, latest deploy 2026-12-21 succeeded). Stats: **538 completed games** (+12 since Dec 21; **400 daily solves** milestone), 244 Quick Draw rounds, 6 players, 1–3 DAU over the past 10 days. Checked r/WebGames rules and skipped it due to Rule P5 (bans AI-generated games/code/posts); also ruled out r/InternetIsBeautiful (Rule 3 bans webgames/puzzles). Pivoted to **r/SideProject** (920K members) and drafted a ready-to-post launch + feedback thread. Docs-only change, so no `/v/` snapshot.
 - **2026-12-25 (Fri noon):** 0 new feedback tickets (all 14 done); GitHub #5 (Vetted notice) still open. Live site healthy (Daily #56, latest deploy 2026-12-23 succeeded). Stats: **555 completed games** (+17 since Dec 23; **417 daily solves**), 244 Quick Draw rounds, 6 players, 1–3 DAU (2 active players today on Christmas Day, 8 games completed, new Hard record 4,780 pts by `e33`). **First GSC search data:** 104 impressions, 2 clicks (`rainbow sudoku` pos 5.8, `rainbow sudoku game` pos 8.3). Shipped release `2026-12-25` ("Click Magnet") updating `/` `<title>`, meta description, and OG/Twitter titles to lift SERP CTR, frozen to `/v/2026-12-25/`. Also verified r/puzzles Rule 1 and drafted a ready-to-paste comment for the stickied "Promote your project in this thread" post.
+- **2026-12-28 (Mon noon):** 0 new feedback tickets (all 13 rows through #14 done); GitHub #5 (Vetted notice) still open. Live site healthy (Daily #59, latest deploy 2026-12-25 succeeded). Stats: **566 completed games** (+11 since Dec 25; **428 daily solves**, +11), 10 Rush runs, 244 Quick Draw rounds, 6 players, 1–3 DAU over the past 14 days (new Easy record 1,384 pts by `e33` on Dec 27). **GSC surge:** **541 impressions, 9 clicks** (1.7% CTR, avg pos 6.6 — up from 104 imp / 2 clicks on Dec 25; `/how-to-play/` drove 7 of 9 clicks at 2.8% CTR, pos 5.7; `rainbow sudoku` 128 imp / 2 clicks / pos 6.1, `rainbow sudoku game` 76 imp / pos 8.2, 0 impressions yet for `color sudoku`). Shipped release `2026-12-28` ("Color Playground") adding `/color-sudoku/` with an interactive 4×4 Color Sudoku mini-puzzle, FAQPage + WebApplication schema, sitemap entry, and footer links, frozen to `/v/2026-12-28/`. Checked `r/sudoku` Rule 2 (bans app/site announcement & user-acquisition posts) and skipped it; drafted a complete ready-to-paste **Product Hunt** launch kit.
