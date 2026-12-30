@@ -45,4 +45,16 @@ for (const idx of BLANKS) {
 
 const buildSrc = readFileSync('scripts/build.mjs', 'utf8');
 assert.ok(buildSrc.includes("'/color-sudoku/'"), 'sitemap includes /color-sudoku/');
+// Google had not discovered /color-sudoku/; every game page must link to it.
+for (const f of ['client/index.html', ...['blink', 'jigsaw', 'learn', 'make', 'quick-draw', 'rush', 'wrapped', 'x'].map(d => 'client/' + d + '/index.html')]) {
+  const footer = readFileSync(f, 'utf8').match(/<footer[\s\S]*?<\/footer>/)?.[0] || '';
+  assert.ok(footer.includes('href="/color-sudoku/"'), f + ' footer links to Color Sudoku');
+}
+for (const f of ['client/index.html', 'client/learn/index.html', 'pages/how-to-play.html']) {
+  const main = readFileSync(f, 'utf8').split('<footer')[0];
+  assert.ok(main.includes('href="/color-sudoku/"'), f + ' has a contextual Color Sudoku link');
+}
+for (const f of ['pages/color-sudoku.html', 'pages/how-to-play.html']) {
+  for (const m of readFileSync(f, 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+}
 console.log('color-sudoku tests ok');

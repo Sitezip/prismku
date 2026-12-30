@@ -2,6 +2,12 @@
 
 Every release is frozen and playable at `/v/<date>/` (see `/versions/`).
 
+## 2026-12-30 — "Connected Colors"
+- 🔗 Added links to the interactive `/color-sudoku/` page from the homepage and all eight mode-page footers, plus contextual links from the homepage, `/how-to-play/` and `/learn/`. Search Console reported the page as unknown to Google.
+- 🔎 Updated the `/how-to-play/` search title and description for the "rainbow sudoku game" query and added beginner FAQs; added a logic walkthrough and archive link to `/color-sudoku/`.
+- 📣 Marketing log: drafted an r/playmygame playtest post (not posted).
+- No new player feedback tickets.
+
 ## 2026-12-28 — "Color Playground"
 - 🎨 New SEO landing page at `/color-sudoku/` targeting **Color Sudoku**, **Colour Sudoku**, and **Rainbow Sudoku online** queries (guided by GSC data showing 541 impressions / 9 clicks concentrated on `rainbow sudoku`, with `/how-to-play/` driving 78% of clicks). Includes a zero-dependency interactive 4×4 Color Sudoku mini-puzzle right above the fold with colorblind symbols toggle, FAQPage + WebApplication structured data, sitemap entry, and shared footer links.
 - 📣 Marketing log (`docs/MARKETING.md`): verified `r/sudoku` Rule 2 bans app/website announcement & user-acquisition posts (skipped), and prepared a complete ready-to-paste **Product Hunt** launch kit.
